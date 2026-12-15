@@ -5,7 +5,7 @@
 const CONFIG = {
   storeName: "ABAQ Fragrances",
   storeEmail: "m9doctor24@gmail.com",   // بريد استقبال الطلبات
-  whatsappNumber: "",                    // مثال: "2010xxxxxxxx" — لو اتملى، الطلب يروح واتساب بدل الإيميل
+  whatsappNumber: "201558585433",        // رقم واتساب الطلبات (01558585433) — الطلبات تروح واتساب
   currency: "ج.م",
   shippingLabel: "الشحن القياسي داخل مصر",
   shippingCost: 0,                       // شحن قياسي مجاني داخل مصر
