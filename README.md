@@ -7,35 +7,48 @@ Shopify store data (https://abaqfragrances.myshopify.com): **90 products** with 
 ## Structure (handover)
 
 ```
-index.html                  Page + OG/Twitter tags + theme pre-paint script
-css/style.css               All styles (dark/light theme variables)
+index.html                  Page + OG/Twitter tags
+css/style.css               All styles (light only, pure white & black)
 js/main.js                  CONFIG + product data at the top, then store logic
 assets/images/
-  og-share-card.png         Live preview card 1200×630
+  logo.png                  Transparent ABAQ logo (nav, black on white)
+  unisex.jpg                Unisex collection photo (owner-supplied)
+  og-share-card.png         Live preview card 1200×630 (black/white, new logo)
+  og-card-logo.png          Same live card (fresh URL for WhatsApp cache)
   favicon.png               Site icon
 README.md
 ```
 
 ## Features
 
-- **Dark mode (default) / Light mode** toggle (sun/moon) in the nav; the choice is
-  saved in `localStorage` (`abaq_theme`) and applied before first paint — no flash.
-  Black & gold identity in both themes (light = ivory/white).
-- MIXI-style layout: full-width image banner, Best Sellers grid, Shop All,
+- **Light mode only** — pure white `#ffffff` background (no off-white),
+  black text/buttons with white text on black. Black-and-white palette only.
+- MIXI-style layout: full-width image banner (image + Shop Now, no headline),
+  Best Sellers as a **horizontal scroll carousel** (snap + arrows; about two
+  cards visible on phones with a peek of the next), Shop All,
   REVIEWS (WhatsApp review CTA, no invented ratings), then Collections
-  (Men's / Women's / Unisex large image cards that filter the shop).
-  Transparent brand script logo alone in the nav, no text beside it.
-- Product grid: **2 columns on phones**, 3 on tablets, 4 on desktop.
-  Shows **8 products first** with a **Show More** button (+8 each click) in both
-  Best Sellers and the shop; the counter resets on search/filter/sort.
+  (Men's / Women's / Unisex large image cards that filter the shop; the
+  Unisex photo is owner-supplied at `assets/images/unisex.jpg`).
+  Transparent ABAQ logo alone in the nav, no text beside it.
+- Shop grid: **2 columns on phones**, 3 on tablets, 4 on desktop.
+  Shows **8 products first** with a **Show More** button (+8 each click);
+  the counter resets on search/filter/sort.
 - Search (name / inspired-by / tags), filters (All / Best Sellers / Men's /
-  Women's / Unisex / Favorites),
-  sort by featured / price / name.
+  Women's / Unisex), sort by featured / price / name. 
 - MIXI-style product card: square image, bold name, "Inspired by ...",
   "From LE x.00 EGP" and a quick Add to Cart; size choice (50ml/100ml) and
   notes live in the details modal.
-- Favorites and a cart drawer (quantities, remove, subtotal/total) saved in
-  `localStorage`.
+- **Automatic offers** (announced in a black bar under the banner, applied in
+  the cart drawer): **Buy 2, Get 1 Free** — every 3 items, the cheapest
+  item(s) are free (`floor(items/3)` free, discount = sum of the cheapest
+  unit prices, quantities/sizes respected) — or **Buy 2, Get 20% Off** —
+  20% off the subtotal with 2+ items. The cart auto-selects whichever offer
+  saves more; the customer can switch with the radio options in the drawer
+  (each shows its saving, ineligible offers are disabled with an
+  "Add N more item(s)" hint). Cart summary shows Subtotal / Discount
+  (offer name, negative) / Total, updating instantly on any cart change,
+  and the WhatsApp order text + success screen include the applied offer,
+  discount and final total.
 - Checkout form (Name / Phone / Governorate / Address / Notes) that generates an
   order number `ABAQ-YYYYMMDD-XXXX` and sends the order via WhatsApp
   (`wa.me/201558585433`), with a copy-order button. Email is the fallback.

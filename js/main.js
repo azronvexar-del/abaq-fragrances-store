@@ -2714,12 +2714,11 @@ const PAGE_SIZE = 8;
 
 /* ---------- state ---------- */
 let cart = load("abaq_cart", []);        // [{id,size,qty}]
-let favorites = load("abaq_favs", []);   // [id]
 let activeFilter = "all";
 let searchQuery = "";
 let sortMode = "featured";
 let shopVisible = PAGE_SIZE;             // Show More counter (shop)
-let bestVisible = PAGE_SIZE;             // Show More counter (best sellers)
+let selectedOffer = null;                // manual offer choice; null = auto best deal
 const cardSize = {};                     // selected size per card
 
 function load(key, fallback) {
@@ -2728,7 +2727,6 @@ function load(key, fallback) {
 }
 function save() {
   localStorage.setItem("abaq_cart", JSON.stringify(cart));
-  localStorage.setItem("abaq_favs", JSON.stringify(favorites));
 }
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -2746,22 +2744,13 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.hidden = true, 2600);
 }
 
-/* ---------- theme (dark default, saved choice) ---------- */
-$("#themeToggle").onclick = () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
-  try { localStorage.setItem("abaq_theme", next); } catch {}
-};
-
 /* ---------- product card ---------- */
 function cardHTML(p) {
-  const fav = favorites.includes(p.id);
   const fromPrice = Math.min(p.p50, p.p100);
   const fromSize = p.p50 <= p.p100 ? 50 : 100;
   return `<article class="card" data-id="${p.id}">
     <div class="card-media" data-action="details" role="button" aria-label="Details of ${esc(p.name)}">
       <img src="${imgUrl(p)}" alt="${esc(p.name)} perfume" loading="lazy">
-      <button class="fav-btn ${fav ? "active" : ""}" data-action="fav" aria-label="Favorite">${fav ? "♥" : "♡"}</button>
     </div>
     <div class="card-body">
       <h3 class="card-name" data-action="details">${esc(p.name)}</h3>
@@ -2774,14 +2763,12 @@ function cardHTML(p) {
 
 function renderBest() {
   const best = PRODUCTS.filter(p => p.best).sort((a, b) => a.bestOrder - b.bestOrder);
-  $("#bestGrid").innerHTML = best.slice(0, bestVisible).map(cardHTML).join("");
-  $("#showMoreBest").hidden = bestVisible >= best.length;
+  $("#bestGrid").innerHTML = best.map(cardHTML).join("");
 }
 
 function visibleProducts() {
   let list = [...PRODUCTS];
   if (activeFilter === "best") list = list.filter(p => p.best);
-  else if (activeFilter === "fav") list = list.filter(p => favorites.includes(p.id));
   else if (["men", "women", "unisex"].includes(activeFilter)) list = list.filter(p => p.cat === activeFilter);
   if (searchQuery) {
     const q = searchQuery.trim().toLowerCase();
@@ -2813,13 +2800,6 @@ function setFilter(f, scroll = false) {
   if (scroll) $("#shop").scrollIntoView({ behavior: "smooth" });
 }
 
-/* ---------- favorites ---------- */
-function toggleFav(id) {
-  favorites = favorites.includes(id) ? favorites.filter(f => f !== id) : [...favorites, id];
-  save(); updateBadges(); renderBest(); renderShop();
-  toast(favorites.includes(id) ? "Added to favorites ♥" : "Removed from favorites");
-}
-
 /* ---------- cart ---------- */
 function addToCart(id, size, qty = 1) {
   const line = cart.find(i => i.id === id && i.size === size);
@@ -2827,22 +2807,60 @@ function addToCart(id, size, qty = 1) {
   save(); updateBadges(); renderCart();
   toast(`Added ${byId(id).name} (${size}ml) to cart 🛍️`);
 }
+/* ---------- offers ----------
+   1) Buy 2, Get 1 Free: every 3 items, the cheapest item(s) are free
+      (free count = floor(items/3), discount = sum of the cheapest prices).
+   2) Buy 2, Get 20% Off: 20% off the cart subtotal with 2+ items.
+   Default is automatically the better deal; the customer can switch. */
+const OFFER_LABELS = { b2g1: "Buy 2, Get 1 Free", off20: "Buy 2, Get 20% Off" };
+function computeOffers(unitPrices) {
+  const count = unitPrices.length;
+  const subtotal = unitPrices.reduce((a, b) => a + b, 0);
+  const freeCount = Math.floor(count / 3);
+  const cheapest = [...unitPrices].sort((a, b) => a - b).slice(0, freeCount);
+  const b2g1 = { eligible: count >= 3, discount: cheapest.reduce((a, b) => a + b, 0), freeCount };
+  const off20 = { eligible: count >= 2, discount: Math.round(subtotal * 0.20) };
+  let best = null;
+  if (b2g1.eligible && (!off20.eligible || b2g1.discount >= off20.discount)) best = "b2g1";
+  else if (off20.eligible) best = "off20";
+  return { count, subtotal, b2g1, off20, best };
+}
 function cartTotals() {
-  const subtotal = cart.reduce((s, i) => s + priceOf(byId(i.id), i.size) * i.qty, 0);
-  return { subtotal, total: subtotal, count: cart.reduce((s, i) => s + i.qty, 0) };
+  const unitPrices = cart.flatMap(i => Array(i.qty).fill(priceOf(byId(i.id), i.size)));
+  const offers = computeOffers(unitPrices);
+  const chosen = (selectedOffer && offers[selectedOffer].eligible) ? selectedOffer : offers.best;
+  const discount = chosen ? offers[chosen].discount : 0;
+  return { subtotal: offers.subtotal, discount, total: offers.subtotal - discount,
+           count: offers.count, offers, chosenOffer: chosen };
+}
+function renderOffers({ offers, chosenOffer }) {
+  const setup = (key, optId, hintId, saveId, need, okHint) => {
+    const o = offers[key], input = $(`input[name="offer"][value="${key}"]`);
+    input.disabled = !o.eligible;
+    input.checked = chosenOffer === key;
+    $(optId).classList.toggle("selected", chosenOffer === key);
+    $(optId).classList.toggle("disabled", !o.eligible);
+    $(saveId).textContent = o.eligible ? "−" + fmt(o.discount) : "";
+    const missing = need - offers.count;
+    $(hintId).textContent = o.eligible ? okHint
+      : `Add ${missing} more item${missing > 1 ? "s" : ""} to unlock`;
+  };
+  setup("b2g1", "#offerOptB2g1", "#offerB2g1Hint", "#offerB2g1Save", 3,
+        offers.b2g1.freeCount > 1 ? `${offers.b2g1.freeCount} cheapest items free` : "Cheapest item free");
+  setup("off20", "#offerOptOff20", "#offerOff20Hint", "#offerOff20Save", 2, "20% off your cart");
 }
 function updateBadges() {
   const { count } = cartTotals();
   const cc = $("#cartCount"); cc.textContent = count; cc.hidden = count === 0;
-  const fc = $("#favCount"); fc.textContent = favorites.length; fc.hidden = favorites.length === 0;
 }
 function renderCart() {
   const box = $("#cartItems");
-  const { subtotal, total, count } = cartTotals();
+  const totals = cartTotals();
+  const { subtotal, discount, total, count, chosenOffer } = totals;
   $("#drawerCount").textContent = count ? `(${count})` : "";
   if (!cart.length) {
     box.innerHTML = `<div class="cart-empty"><p style="font-size:2.4rem">🧴</p>
-      <p>Your cart is empty</p><p>Pick your favorite scent</p></div>`;
+      <p>Your cart is empty</p><p>Pick your scent</p></div>`;
   } else {
     box.innerHTML = cart.map((i, idx) => {
       const p = byId(i.id);
@@ -2864,7 +2882,13 @@ function renderCart() {
       </div>`;
     }).join("");
   }
+  renderOffers(totals);
   $("#cartSubtotal").textContent = fmt(subtotal);
+  $("#discountRow").hidden = !(discount > 0);
+  if (discount > 0) {
+    $("#discountLabel").textContent = "Discount — " + OFFER_LABELS[chosenOffer];
+    $("#discountAmount").textContent = "−" + fmt(discount);
+  }
   $("#cartTotal").textContent = fmt(total);
   $("#checkoutBtn").disabled = !cart.length;
   $("#checkoutBtn").style.opacity = cart.length ? 1 : .5;
@@ -2926,13 +2950,14 @@ function openProduct(id) {
 function openCheckout() {
   if (!cart.length) return;
   closeCart();
-  const { subtotal, total } = cartTotals();
+  const { subtotal, discount, total, chosenOffer } = cartTotals();
   $("#checkoutSummary").innerHTML =
     cart.map(i => { const p = byId(i.id);
       return `<div class="row"><span>${esc(p.name)} — ${i.size}ml × ${i.qty}</span><strong>${fmt(priceOf(p, i.size) * i.qty)}</strong></div>`;
     }).join("") +
-    `<div class="row"><span>Subtotal</span><strong>${fmt(subtotal)}</strong></div>
-     <div class="row total"><span>Total</span><strong>${fmt(total)}</strong></div>`;
+    `<div class="row"><span>Subtotal</span><strong>${fmt(subtotal)}</strong></div>` +
+    (discount > 0 ? `<div class="row discount"><span>Discount — ${OFFER_LABELS[chosenOffer]}</span><strong>−${fmt(discount)}</strong></div>` : "") +
+    `<div class="row total"><span>Total</span><strong>${fmt(total)}</strong></div>`;
   $("#checkoutNote").textContent = CONFIG.whatsappNumber
     ? "Your order will be sent via WhatsApp to confirm."
     : "Your email app will open to send the order to the store.";
@@ -2960,7 +2985,7 @@ function placeOrder(e) {
 
   const orderNo = "ABAQ-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") +
                   "-" + Math.floor(1000 + Math.random() * 9000);
-  const { subtotal, total } = cartTotals();
+  const { subtotal, discount, total, chosenOffer } = cartTotals();
   const lines = cart.map((i, n) => { const p = byId(i.id);
     return `${n + 1}. ${p.name} — ${i.size}ml × ${i.qty} = ${priceOf(p, i.size) * i.qty} ${CONFIG.currency}`;
   });
@@ -2970,7 +2995,9 @@ Order No: ${orderNo}
 ------------------------------
 ${lines.join("\n")}
 ------------------------------
-Subtotal: ${subtotal} ${CONFIG.currency}
+Subtotal: ${subtotal} ${CONFIG.currency}${discount > 0 ? `
+Offer: ${OFFER_LABELS[chosenOffer]}
+Discount: -${discount} ${CONFIG.currency}` : ""}
 Total: ${total} ${CONFIG.currency}
 ------------------------------
 Name: ${name}
@@ -2987,11 +3014,12 @@ Address: ${address}${notes ? `\nNotes: ${notes}` : ""}`;
   $("#checkoutForm").hidden = true;
   $("#orderSuccess").hidden = false;
   $("#successText").innerHTML = `Order No: <strong>${orderNo}</strong><br>` +
+    (discount > 0 ? `Offer applied: <strong>${OFFER_LABELS[chosenOffer]}</strong> (−${fmt(discount)})<br>Total: <strong>${fmt(total)}</strong><br>` : "") +
     (CONFIG.whatsappNumber
       ? "WhatsApp opened with your order — press send there to confirm."
       : "Your email app opened with the order — press send there to confirm. You can also copy the details below.");
   $("#orderText").textContent = lastOrderText;
-  cart = []; save(); updateBadges(); renderCart();
+  cart = []; selectedOffer = null; save(); updateBadges(); renderCart();
   e.target.reset();
 }
 
@@ -3001,8 +3029,7 @@ document.addEventListener("click", e => {
   const actionEl = e.target.closest("[data-action]");
   if (card && actionEl) {
     const id = card.dataset.id, action = actionEl.dataset.action;
-    if (action === "fav") { e.stopPropagation(); toggleFav(id); }
-    else if (action === "size") { cardSize[id] = +actionEl.dataset.size; renderBest(); renderShop(); }
+    if (action === "size") { cardSize[id] = +actionEl.dataset.size; renderBest(); renderShop(); }
     else if (action === "add") { addToCart(id, +actionEl.dataset.size || 50); openCart(); }
     else if (action === "details") openProduct(id);
     return;
@@ -3026,6 +3053,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") { $("#productModal").hidden = true; $("#checkoutModal").hidden = true; closeCart(); }
 });
 
+$$('input[name="offer"]').forEach(r => r.addEventListener("change", () => { selectedOffer = r.value; renderCart(); }));
 $("#navCart").onclick = openCart;
 $("#closeCart").onclick = closeCart;
 $("#continueBtn").onclick = closeCart;
@@ -3037,18 +3065,18 @@ $("#copyOrderBtn").onclick = async () => {
   catch { toast("Copy the details manually from the box above"); }
 };
 $("#navSearch").onclick = () => { $("#shop").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("#searchInput").focus(), 500); };
-$("#navFav").onclick = () => setFilter("fav", true);
 $$("#filterChips .chip").forEach(c => c.onclick = () => setFilter(c.dataset.filter));
 $$(".collection-card").forEach(c => c.onclick = () => setFilter(c.dataset.collection, true));
 $("#searchInput").addEventListener("input", e => { searchQuery = e.target.value; shopVisible = PAGE_SIZE; renderShop(); });
 $("#sortSelect").addEventListener("change", e => { sortMode = e.target.value; shopVisible = PAGE_SIZE; renderShop(); });
 $("#showMoreShop").onclick = () => { shopVisible += PAGE_SIZE; renderShop(); };
-$("#showMoreBest").onclick = () => { bestVisible += PAGE_SIZE; renderBest(); };
+const bestTrack = $("#bestGrid");
+$("#bestPrev").onclick = () => bestTrack.scrollBy({ left: -bestTrack.clientWidth * 0.85, behavior: "smooth" });
+$("#bestNext").onclick = () => bestTrack.scrollBy({ left: bestTrack.clientWidth * 0.85, behavior: "smooth" });
 
 /* ---------- init ---------- */
 $("#govSelect").innerHTML = '<option value="">Select governorate…</option>' +
   GOVERNORATES.map(g => `<option>${g}</option>`).join("");
 $("#year").textContent = new Date().getFullYear();
 cart = cart.filter(i => byId(i.id));
-favorites = favorites.filter(id => byId(id));
 renderBest(); renderShop(); renderCart(); updateBadges();
