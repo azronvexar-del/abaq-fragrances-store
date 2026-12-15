@@ -1,67 +1,76 @@
-# ABAQ Fragrances — متجر بيع احترافي
+# ABAQ Fragrances — Online Store
 
-ستور عربي (RTL) فاخر لبراند **ABAQ Fragrances**، مبني من بيانات الموقع الأصلي على Shopify
-(https://abaqfragrances.myshopify.com): **90 منتجًا** بالأسعار الحقيقية لأحجام 50/100 مل،
-وصور المنتجات والكولكشنز الحقيقية من CDN، و37 منتجًا في «الأكثر مبيعًا».
+Minimal English (LTR) luxury store for **ABAQ Fragrances**, built from the original
+Shopify store data (https://abaqfragrances.myshopify.com): **90 products** with real
+50ml/100ml prices and real product images from the CDN, 37 of them Best Sellers.
 
-## البنية (Handover)
+## Structure (handover)
 
 ```
-index.html                  الصفحة الرئيسية + وسوم OG/Twitter
-css/style.css               كل التنسيقات
-js/main.js                  الإعدادات CONFIG + بيانات المنتجات في الأعلى، ثم منطق المتجر
+index.html                  Page + OG/Twitter tags + theme pre-paint script
+css/style.css               All styles (dark/light theme variables)
+js/main.js                  CONFIG + product data at the top, then store logic
 assets/images/
-  og-share-card.png         كارت المعاينة اللايف 1200×630
-  favicon.png               أيقونة الموقع
+  og-share-card.png         Live preview card 1200×630
+  favicon.png               Site icon
 README.md
 ```
 
-## المميزات
+## Features
 
-- واجهة عربية RTL فاخرة (أسود/عاجي/ذهبي)، متجاوبة تمامًا مع الموبايل.
-- شريط إعلان، ناف بلوجو ABAQ وبحث ومفضلة وسلة بعدّادات.
-- هيرو بصور حقيقية، مزايا المتجر، كولكشنز رجالي/حريمي/يونيسكس بصورها الحقيقية.
-- قسم «الأكثر مبيعًا» + متجر كامل بكل الـ90 منتجًا مع بحث (بالاسم/الإلهام/وسوم عربية)،
-  وفلترة بالكولكشن/الأكثر مبيعًا/المفضلة، وترتيب بالسعر/الاسم/المميزة.
-- كارت منتج بصورته الحقيقية واختيار الحجم 50/100 مل بسعره، ومودال تفاصيل
-  (العطر الملهم + النوتات العليا/القلب/القاعدة من بيانات الموقع الأصلي).
-- مفضلة وسلة جانبية (Drawer) بكميات وحذف وإجمالي، محفوظة في `localStorage`.
-- إتمام طلب بفورم (الاسم/الهاتف/المحافظة/العنوان/ملاحظات) يولّد رقم طلب `ABAQ-YYYYMMDD-XXXX`
-  ويرسل التفاصيل عبر `mailto` لبريد المتجر، مع زر نسخ الطلب. الدفع عند الاستلام.
-- FAQ، نشرة بريدية، فوتر بروابط سياسات الموقع الأصلي وبريد التواصل.
-- كارت معاينة لايف احترافي (OG/Twitter) يشير للدومين المتوقع
+- **Dark mode (default) / Light mode** toggle (sun/moon) in the nav; the choice is
+  saved in `localStorage` (`abaq_theme`) and applied before first paint — no flash.
+  Black & gold identity in both themes (light = ivory/white).
+- Short home page: brief hero, Best Sellers, shop grid, compact footer.
+  Brand logo image (from the original store) in the nav and footer.
+- Product grid: **2 columns on phones**, 3 on tablets, 4 on desktop.
+  Shows **8 products first** with a **Show More** button (+8 each click) in both
+  Best Sellers and the shop; the counter resets on search/filter/sort.
+- Search (name / inspired-by / tags), filters (All / Best Sellers / Favorites),
+  sort by featured / price / name.
+- Product card with real image, 50ml/100ml size toggle with price, details modal
+  (inspired-by + top/heart/base notes in English from the original store data).
+- Favorites and a cart drawer (quantities, remove, subtotal/total) saved in
+  `localStorage`.
+- Checkout form (Name / Phone / Governorate / Address / Notes) that generates an
+  order number `ABAQ-YYYYMMDD-XXXX` and sends the order via WhatsApp
+  (`wa.me/201558585433`), with a copy-order button. Email is the fallback.
+- Floating WhatsApp button; footer with the original store's policy links.
+- Live preview card (OG/Twitter) pointing at
   `https://abaq-fragrances-store.vercel.app/`.
 
-## الإعدادات (أعلى `js/main.js`)
+## Settings (top of `js/main.js`)
 
 ```js
 const CONFIG = {
-  storeEmail: "m9doctor24@gmail.com", // بريد استقبال الطلبات
-  whatsappNumber: "201558585433",        // رقم واتساب الطلبات 01558585433
-  shippingCost: 0,                     // شحن قياسي مجاني داخل مصر
+  storeEmail: "m9doctor24@gmail.com", // fallback order email
+  whatsappNumber: "201558585433",     // WhatsApp orders: 01558585433
+  currency: "EGP",
   ...
 };
 ```
 
-طلبات الواتساب مفعّلة على رقم المتجر 01558585433 (`whatsappNumber` بصيغة دولية بدون `+`)،
-وسيُرسل الطلب تلقائيًا عبر `wa.me` بدل البريد.
+WhatsApp ordering is active on 01558585433 (`whatsappNumber` in international
+format without `+`); orders open in `wa.me` with the order text prefilled.
 
-## ملاحظات على البيانات
+## Data notes
 
-- الأسعار منقولة كما هي بالضبط من الموقع الأصلي، بما فيها الشاذة
-  (أحد منتجي **DARK NOIR** المكررين: 50 مل بـ1000 ج.م و100 مل بـ600 ج.م — يُراجع مع صاحب المتجر).
-- تصنيف رجالي/حريمي/يونيسكس مشتق من عضوية الكولكشنز الأصلية المتداخلة:
-  رجالي 50 · حريمي 13 · يونيسكس 27.
-- رقم واتساب الطلبات 01558585433 أضافه صاحب المتجر؛ لا روابط سوشيال مؤكدة فلم تُخترع.
+- Prices are copied exactly from the original store, including the anomaly
+  (one of the two **DARK NOIR** products: 50ml = 1000 EGP, 100ml = 600 EGP —
+  to review with the store owner).
+- Product `cat` (men/women/unisex) remains in the data for reference, but
+  collections and category filters are no longer shown in the UI.
+- WhatsApp order number 01558585433 was provided by the store owner;
+  no social links were confirmed, so none were invented.
 
-## التشغيل محليًا
+## Run locally
 
 ```bash
 python3 -m http.server 8000
-# افتح http://localhost:8000
+# open http://localhost:8000
 ```
 
-## النشر
+## Deploy
 
-موقع ثابت (Static) — يُرفع على GitHub ويُربط بـ Vercel فينشر تلقائيًا مع كل Push.
-عند تغيير الدومين النهائي، حدّث وسوم OG/canonical في `index.html`.
+Static site — push to GitHub and link to Vercel; every push auto-deploys.
+If the final domain changes, update the OG/canonical tags in `index.html`.

@@ -1,21 +1,18 @@
 /* ============================================================
-   ABAQ Fragrances — متجر بيع احترافي
-   الإعدادات والبيانات في أعلى الملف لتسهيل التعديل (handover)
+   ABAQ Fragrances — professional perfume store
+   Settings & product data at the top for easy handover edits
    ============================================================ */
 const CONFIG = {
   storeName: "ABAQ Fragrances",
-  storeEmail: "m9doctor24@gmail.com",   // بريد استقبال الطلبات
-  whatsappNumber: "201558585433",        // رقم واتساب الطلبات (01558585433) — الطلبات تروح واتساب
-  currency: "ج.م",
-  shippingLabel: "الشحن القياسي داخل مصر",
-  shippingCost: 0,                       // شحن قياسي مجاني داخل مصر
-  paymentMethod: "الدفع عند الاستلام",
+  storeEmail: "m9doctor24@gmail.com",   // order email (fallback)
+  whatsappNumber: "201558585433",        // WhatsApp orders (01558585433)
+  currency: "EGP",
   cdnBase: "https://cdn.shopify.com/s/files/1/1038/2272/1156/files/",
   originalStore: "https://abaqfragrances.myshopify.com"
 };
 
-/* بيانات المنتجات (90 منتجًا) — الاسم، الكولكشن، الأكثر مبيعًا،
-   اسم ملف الصورة على CDN، سعرا 50/100 مل، العطر الملهم والنوتات */
+/* Product data (90 products) — name, category, best-seller flag,
+   CDN image filename, 50/100ml prices, inspired-by & notes */
 const PRODUCTS = [
  {
   "id": "valora",
@@ -2712,16 +2709,18 @@ const PRODUCTS = [
 ];
 
 
-const CATEGORY_LABELS = { men: "رجالي", women: "حريمي", unisex: "يونيسكس" };
-const GOVERNORATES = ["القاهرة","الجيزة","الإسكندرية","القليوبية","الدقهلية","الشرقية","الغربية","المنوفية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح","شمال سيناء","جنوب سيناء"];
+const GOVERNORATES = ["Cairo","Giza","Alexandria","Qalyubia","Dakahlia","Sharqia","Gharbia","Monufia","Beheira","Kafr El Sheikh","Damietta","Port Said","Ismailia","Suez","Fayoum","Beni Suef","Minya","Assiut","Sohag","Qena","Luxor","Aswan","Red Sea","New Valley","Matrouh","North Sinai","South Sinai"];
+const PAGE_SIZE = 8;
 
-/* ---------- الحالة ---------- */
+/* ---------- state ---------- */
 let cart = load("abaq_cart", []);        // [{id,size,qty}]
 let favorites = load("abaq_favs", []);   // [id]
 let activeFilter = "all";
 let searchQuery = "";
 let sortMode = "featured";
-const cardSize = {};                     // الحجم المختار لكل كارت
+let shopVisible = PAGE_SIZE;             // Show More counter (shop)
+let bestVisible = PAGE_SIZE;             // Show More counter (best sellers)
+const cardSize = {};                     // selected size per card
 
 function load(key, fallback) {
   try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; }
@@ -2736,7 +2735,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const byId = id => PRODUCTS.find(p => p.id === id);
 const imgUrl = (p, w = 700) => CONFIG.cdnBase + p.img + "?width=" + w;
 const priceOf = (p, size) => size === 100 ? p.p100 : p.p50;
-const fmt = n => n.toLocaleString("ar-EG") + " " + CONFIG.currency;
+const fmt = n => n.toLocaleString("en-US") + " " + CONFIG.currency;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 let toastTimer;
@@ -2747,42 +2746,48 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.hidden = true, 2600);
 }
 
-/* ---------- كارت المنتج ---------- */
+/* ---------- theme (dark default, saved choice) ---------- */
+$("#themeToggle").onclick = () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("abaq_theme", next); } catch {}
+};
+
+/* ---------- product card ---------- */
 function cardHTML(p) {
   const size = cardSize[p.id] || 50;
   const fav = favorites.includes(p.id);
   return `<article class="card" data-id="${p.id}">
-    <div class="card-media" data-action="details" role="button" aria-label="تفاصيل ${esc(p.name)}">
-      <img src="${imgUrl(p)}" alt="عطر ${esc(p.name)}" loading="lazy">
-      ${p.best ? '<span class="card-badge">⭐ الأكثر مبيعًا</span>' : ""}
-      <button class="fav-btn ${fav ? "active" : ""}" data-action="fav" aria-label="المفضلة">${fav ? "♥" : "♡"}</button>
+    <div class="card-media" data-action="details" role="button" aria-label="Details of ${esc(p.name)}">
+      <img src="${imgUrl(p)}" alt="${esc(p.name)} perfume" loading="lazy">
+      ${p.best ? '<span class="card-badge">⭐ Best Seller</span>' : ""}
+      <button class="fav-btn ${fav ? "active" : ""}" data-action="fav" aria-label="Favorite">${fav ? "♥" : "♡"}</button>
     </div>
     <div class="card-body">
-      <span class="card-cat">${CATEGORY_LABELS[p.cat]}</span>
       <h3 class="card-name" data-action="details">${esc(p.name)}</h3>
-      ${p.inspired ? `<p class="card-inspired" dir="ltr" style="text-align:right">Inspired by ${esc(p.inspired)}</p>` : ""}
-      <div class="size-toggle" role="group" aria-label="اختيار الحجم">
-        <button data-action="size" data-size="50" class="${size === 50 ? "active" : ""}">50 مل</button>
-        <button data-action="size" data-size="100" class="${size === 100 ? "active" : ""}">100 مل</button>
+      ${p.inspired ? `<p class="card-inspired">Inspired by ${esc(p.inspired)}</p>` : ""}
+      <div class="size-toggle" role="group" aria-label="Choose size">
+        <button data-action="size" data-size="50" class="${size === 50 ? "active" : ""}">50ml</button>
+        <button data-action="size" data-size="100" class="${size === 100 ? "active" : ""}">100ml</button>
       </div>
       <div class="card-foot">
         <span class="price">${fmt(priceOf(p, size))}</span>
-        <button class="add-btn" data-action="add">أضف للسلة</button>
+        <button class="add-btn" data-action="add">Add</button>
       </div>
     </div>
   </article>`;
 }
 
 function renderBest() {
-  const best = PRODUCTS.filter(p => p.best).sort((a, b) => a.bestOrder - b.bestOrder).slice(0, 8);
-  $("#bestGrid").innerHTML = best.map(cardHTML).join("");
+  const best = PRODUCTS.filter(p => p.best).sort((a, b) => a.bestOrder - b.bestOrder);
+  $("#bestGrid").innerHTML = best.slice(0, bestVisible).map(cardHTML).join("");
+  $("#showMoreBest").hidden = bestVisible >= best.length;
 }
 
 function visibleProducts() {
   let list = [...PRODUCTS];
   if (activeFilter === "best") list = list.filter(p => p.best);
   else if (activeFilter === "fav") list = list.filter(p => favorites.includes(p.id));
-  else if (activeFilter !== "all") list = list.filter(p => p.cat === activeFilter);
   if (searchQuery) {
     const q = searchQuery.trim().toLowerCase();
     list = list.filter(p =>
@@ -2799,36 +2804,37 @@ function visibleProducts() {
 
 function renderShop() {
   const list = visibleProducts();
-  $("#shopGrid").innerHTML = list.map(cardHTML).join("");
+  $("#shopGrid").innerHTML = list.slice(0, shopVisible).map(cardHTML).join("");
   $("#shopEmpty").hidden = list.length > 0;
-  $("#shopCount").textContent = `عرض ${list.length} من ${PRODUCTS.length} عطرًا`;
+  $("#showMoreShop").hidden = shopVisible >= list.length;
+  $("#shopCount").textContent = `Showing ${Math.min(shopVisible, list.length)} of ${list.length} perfumes`;
   $$("#filterChips .chip").forEach(c => c.classList.toggle("active", c.dataset.filter === activeFilter));
 }
 
 function setFilter(f, scroll = false) {
   activeFilter = f;
+  shopVisible = PAGE_SIZE;
   renderShop();
   if (scroll) $("#shop").scrollIntoView({ behavior: "smooth" });
 }
 
-/* ---------- المفضلة ---------- */
+/* ---------- favorites ---------- */
 function toggleFav(id) {
   favorites = favorites.includes(id) ? favorites.filter(f => f !== id) : [...favorites, id];
   save(); updateBadges(); renderBest(); renderShop();
-  toast(favorites.includes(id) ? "أُضيف إلى المفضلة ♥" : "أُزيل من المفضلة");
+  toast(favorites.includes(id) ? "Added to favorites ♥" : "Removed from favorites");
 }
 
-/* ---------- السلة ---------- */
+/* ---------- cart ---------- */
 function addToCart(id, size, qty = 1) {
   const line = cart.find(i => i.id === id && i.size === size);
   if (line) line.qty += qty; else cart.push({ id, size, qty });
   save(); updateBadges(); renderCart();
-  toast(`أُضيف ${byId(id).name} (${size} مل) إلى السلة 🛍️`);
+  toast(`Added ${byId(id).name} (${size}ml) to cart 🛍️`);
 }
 function cartTotals() {
   const subtotal = cart.reduce((s, i) => s + priceOf(byId(i.id), i.size) * i.qty, 0);
-  return { subtotal, shipping: CONFIG.shippingCost, total: subtotal + CONFIG.shippingCost,
-           count: cart.reduce((s, i) => s + i.qty, 0) };
+  return { subtotal, total: subtotal, count: cart.reduce((s, i) => s + i.qty, 0) };
 }
 function updateBadges() {
   const { count } = cartTotals();
@@ -2841,7 +2847,7 @@ function renderCart() {
   $("#drawerCount").textContent = count ? `(${count})` : "";
   if (!cart.length) {
     box.innerHTML = `<div class="cart-empty"><p style="font-size:2.4rem">🧴</p>
-      <p>سلتك فارغة حاليًا</p><p>اكتشف تشكيلتنا واختر عطرك المفضل</p></div>`;
+      <p>Your cart is empty</p><p>Pick your favorite scent</p></div>`;
   } else {
     box.innerHTML = cart.map((i, idx) => {
       const p = byId(i.id);
@@ -2849,15 +2855,15 @@ function renderCart() {
         <img src="${imgUrl(p, 200)}" alt="${esc(p.name)}">
         <div class="cart-item-info">
           <strong>${esc(p.name)}</strong>
-          <small>${i.size} مل · ${fmt(priceOf(p, i.size))}</small>
+          <small>${i.size}ml · ${fmt(priceOf(p, i.size))}</small>
           <div class="qty">
-            <button data-cart="inc" data-idx="${idx}" aria-label="زيادة">+</button>
+            <button data-cart="dec" data-idx="${idx}" aria-label="Decrease">−</button>
             <span>${i.qty}</span>
-            <button data-cart="dec" data-idx="${idx}" aria-label="تقليل">−</button>
+            <button data-cart="inc" data-idx="${idx}" aria-label="Increase">+</button>
           </div>
         </div>
         <div class="cart-item-side">
-          <button class="remove-btn" data-cart="remove" data-idx="${idx}">حذف</button>
+          <button class="remove-btn" data-cart="remove" data-idx="${idx}">Remove</button>
           <strong>${fmt(priceOf(p, i.size) * i.qty)}</strong>
         </div>
       </div>`;
@@ -2880,36 +2886,34 @@ function closeCart() {
   $("#overlay").hidden = true;
 }
 
-/* ---------- مودال تفاصيل المنتج ---------- */
+/* ---------- product modal ---------- */
 let modalSize = 50, modalQty = 1, modalId = null;
 function openProduct(id) {
   const p = byId(id); if (!p) return;
   modalId = id; modalSize = cardSize[id] || 50; modalQty = 1;
   const n = p.notes || {};
-  const noteRow = (label, val) => val ? `<div class="note"><strong>${label}</strong><span dir="ltr">${esc(val)}</span></div>` : "";
+  const noteRow = (label, val) => val ? `<div class="note"><strong>${label}</strong><span>${esc(val)}</span></div>` : "";
   $("#productModalBody").innerHTML = `<div class="pm">
-    <div class="pm-media"><img src="${imgUrl(p, 900)}" alt="عطر ${esc(p.name)}"></div>
+    <div class="pm-media"><img src="${imgUrl(p, 900)}" alt="${esc(p.name)} perfume"></div>
     <div class="pm-body">
-      <span class="card-cat">${CATEGORY_LABELS[p.cat]}${p.best ? " · ⭐ الأكثر مبيعًا" : ""}</span>
+      ${p.best ? '<span class="pm-badge">⭐ Best Seller</span>' : ""}
       <h2 class="pm-name">${esc(p.name)}</h2>
-      ${p.inspired ? `<p class="pm-inspired" dir="ltr" style="text-align:right">Inspired by <strong>${esc(p.inspired)}</strong></p>` : ""}
-      <p class="pm-desc">عطر فاخر من دار ABAQ Fragrances، مصمم ليمنحك حضورًا لا يُنسى وثباتًا يليق بك طوال اليوم.</p>
+      ${p.inspired ? `<p class="pm-inspired">Inspired by <strong>${esc(p.inspired)}</strong></p>` : ""}
       ${(n.top || n.heart || n.base) ? `<div class="notes">
-        ${noteRow("النوتات العليا", n.top)}${noteRow("نوتات القلب", n.heart)}${noteRow("نوتات القاعدة", n.base)}
+        ${noteRow("Top Notes", n.top)}${noteRow("Heart Notes", n.heart)}${noteRow("Base Notes", n.base)}
       </div>` : ""}
       <div class="size-toggle" id="modalSizes">
-        <button data-msize="50" class="${modalSize === 50 ? "active" : ""}">50 مل — ${fmt(p.p50)}</button>
-        <button data-msize="100" class="${modalSize === 100 ? "active" : ""}">100 مل — ${fmt(p.p100)}</button>
+        <button data-msize="50" class="${modalSize === 50 ? "active" : ""}">50ml — ${fmt(p.p50)}</button>
+        <button data-msize="100" class="${modalSize === 100 ? "active" : ""}">100ml — ${fmt(p.p100)}</button>
       </div>
       <p class="pm-price" id="modalPrice">${fmt(priceOf(p, modalSize))}</p>
       <div class="pm-actions">
         <div class="qty">
-          <button id="mqInc" aria-label="زيادة الكمية">+</button><span id="mqVal">1</span>
-          <button id="mqDec" aria-label="تقليل الكمية">−</button>
+          <button id="mqDec" aria-label="Decrease quantity">−</button><span id="mqVal">1</span>
+          <button id="mqInc" aria-label="Increase quantity">+</button>
         </div>
-        <button class="add-btn" id="modalAdd">أضف إلى السلة</button>
+        <button class="add-btn" id="modalAdd">Add to Cart</button>
       </div>
-      <p class="pay-note">شحن قياسي مجاني داخل مصر · الدفع عند الاستلام</p>
     </div>
   </div>`;
   $("#productModal").hidden = false;
@@ -2923,20 +2927,20 @@ function openProduct(id) {
   $("#modalAdd").onclick = () => { addToCart(modalId, modalSize, modalQty); $("#productModal").hidden = true; openCart(); };
 }
 
-/* ---------- إتمام الطلب ---------- */
+/* ---------- checkout ---------- */
 function openCheckout() {
   if (!cart.length) return;
   closeCart();
   const { subtotal, total } = cartTotals();
   $("#checkoutSummary").innerHTML =
     cart.map(i => { const p = byId(i.id);
-      return `<div class="row"><span>${esc(p.name)} — ${i.size} مل × ${i.qty}</span><strong>${fmt(priceOf(p, i.size) * i.qty)}</strong></div>`;
+      return `<div class="row"><span>${esc(p.name)} — ${i.size}ml × ${i.qty}</span><strong>${fmt(priceOf(p, i.size) * i.qty)}</strong></div>`;
     }).join("") +
-    `<div class="row"><span>${CONFIG.shippingLabel}</span><strong class="free">مجاني</strong></div>
-     <div class="row total"><span>الإجمالي عند الاستلام</span><strong>${fmt(total)}</strong></div>`;
+    `<div class="row"><span>Subtotal</span><strong>${fmt(subtotal)}</strong></div>
+     <div class="row total"><span>Total</span><strong>${fmt(total)}</strong></div>`;
   $("#checkoutNote").textContent = CONFIG.whatsappNumber
-    ? "سيتم إرسال تفاصيل طلبك عبر واتساب لتأكيده."
-    : "سيتم فتح بريدك الإلكتروني لإرسال تفاصيل الطلب إلى المتجر، وسنتواصل معك للتأكيد.";
+    ? "Your order will be sent via WhatsApp to confirm."
+    : "Your email app will open to send the order to the store.";
   $("#checkoutForm").hidden = false;
   $("#orderSuccess").hidden = true;
   $("#checkoutError").hidden = true;
@@ -2953,52 +2957,50 @@ function placeOrder(e) {
   const notes = (f.get("notes") || "").trim();
   const err = $("#checkoutError");
   const fail = m => { err.textContent = m; err.hidden = false; };
-  if (name.length < 3) return fail("من فضلك أدخل الاسم بالكامل.");
-  if (!/^(\+?20)?0?1[0125]\d{8}$/.test(phone)) return fail("من فضلك أدخل رقم هاتف مصري صحيح (11 رقمًا يبدأ بـ 01).");
-  if (!gov) return fail("من فضلك اختر المحافظة.");
-  if (address.length < 8) return fail("من فضلك أدخل العنوان بالتفصيل.");
+  if (name.length < 3) return fail("Please enter your full name.");
+  if (!/^(\+?20)?0?1[0125]\d{8}$/.test(phone)) return fail("Please enter a valid Egyptian phone number (11 digits starting with 01).");
+  if (!gov) return fail("Please select your governorate.");
+  if (address.length < 8) return fail("Please enter your full address.");
   err.hidden = true;
 
   const orderNo = "ABAQ-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") +
                   "-" + Math.floor(1000 + Math.random() * 9000);
   const { subtotal, total } = cartTotals();
   const lines = cart.map((i, n) => { const p = byId(i.id);
-    return `${n + 1}. ${p.name} — ${i.size} مل × ${i.qty} = ${priceOf(p, i.size) * i.qty} ${CONFIG.currency}`;
+    return `${n + 1}. ${p.name} — ${i.size}ml × ${i.qty} = ${priceOf(p, i.size) * i.qty} ${CONFIG.currency}`;
   });
   lastOrderText =
-`طلب جديد من متجر ABAQ Fragrances
-رقم الطلب: ${orderNo}
+`New order — ABAQ Fragrances
+Order No: ${orderNo}
 ------------------------------
 ${lines.join("\n")}
 ------------------------------
-المجموع الفرعي: ${subtotal} ${CONFIG.currency}
-${CONFIG.shippingLabel}: مجاني
-الإجمالي: ${total} ${CONFIG.currency}
-طريقة الدفع: ${CONFIG.paymentMethod}
+Subtotal: ${subtotal} ${CONFIG.currency}
+Total: ${total} ${CONFIG.currency}
 ------------------------------
-الاسم: ${name}
-الهاتف: ${phone}
-المحافظة: ${gov}
-العنوان: ${address}${notes ? `\nملاحظات: ${notes}` : ""}`;
+Name: ${name}
+Phone: ${phone}
+Governorate: ${gov}
+Address: ${address}${notes ? `\nNotes: ${notes}` : ""}`;
 
   if (CONFIG.whatsappNumber) {
     window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(lastOrderText)}`, "_blank");
   } else {
-    location.href = `mailto:${CONFIG.storeEmail}?subject=${encodeURIComponent("طلب جديد " + orderNo + " — ABAQ Fragrances")}&body=${encodeURIComponent(lastOrderText)}`;
+    location.href = `mailto:${CONFIG.storeEmail}?subject=${encodeURIComponent("New order " + orderNo + " — ABAQ Fragrances")}&body=${encodeURIComponent(lastOrderText)}`;
   }
 
   $("#checkoutForm").hidden = true;
   $("#orderSuccess").hidden = false;
-  $("#successText").innerHTML = `رقم طلبك: <strong dir="ltr">${orderNo}</strong><br>` +
+  $("#successText").innerHTML = `Order No: <strong>${orderNo}</strong><br>` +
     (CONFIG.whatsappNumber
-      ? "تم فتح واتساب لإرسال طلبك — اضغط إرسال هناك لتأكيده."
-      : "تم فتح بريدك الإلكتروني لإرسال الطلب — اضغط إرسال هناك، وسنتواصل معك للتأكيد. يمكنك أيضًا نسخ التفاصيل أدناه.");
+      ? "WhatsApp opened with your order — press send there to confirm."
+      : "Your email app opened with the order — press send there to confirm. You can also copy the details below.");
   $("#orderText").textContent = lastOrderText;
   cart = []; save(); updateBadges(); renderCart();
   e.target.reset();
 }
 
-/* ---------- الأحداث ---------- */
+/* ---------- events ---------- */
 document.addEventListener("click", e => {
   const card = e.target.closest(".card");
   const actionEl = e.target.closest("[data-action]");
@@ -3036,28 +3038,19 @@ $("#overlay").onclick = closeCart;
 $("#checkoutBtn").onclick = openCheckout;
 $("#checkoutForm").addEventListener("submit", placeOrder);
 $("#copyOrderBtn").onclick = async () => {
-  try { await navigator.clipboard.writeText(lastOrderText); toast("تم نسخ تفاصيل الطلب ✓"); }
-  catch { toast("انسخ التفاصيل يدويًا من المربع أعلاه"); }
+  try { await navigator.clipboard.writeText(lastOrderText); toast("Order details copied ✓"); }
+  catch { toast("Copy the details manually from the box above"); }
 };
 $("#navSearch").onclick = () => { $("#shop").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("#searchInput").focus(), 500); };
 $("#navFav").onclick = () => setFilter("fav", true);
-$("#viewAllBest").onclick = () => setFilter("best", true);
-$$(".collection-card").forEach(c => c.onclick = () => setFilter(c.dataset.filter, true));
 $$("#filterChips .chip").forEach(c => c.onclick = () => setFilter(c.dataset.filter));
-$("#searchInput").addEventListener("input", e => { searchQuery = e.target.value; renderShop(); });
-$("#sortSelect").addEventListener("change", e => { sortMode = e.target.value; renderShop(); });
-$("#newsletterForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const email = $("#newsletterEmail").value.trim();
-  const note = $("#newsletterNote");
-  note.hidden = false;
-  note.textContent = `شكرًا لانضمامك إلى نادي عبق، ${email} — سيصلك جديدنا قريبًا.`;
-  location.href = `mailto:${CONFIG.storeEmail}?subject=${encodeURIComponent("اشتراك في نشرة ABAQ Fragrances")}&body=${encodeURIComponent("أرغب في الاشتراك في النشرة البريدية.\nبريدي: " + email)}`;
-  e.target.reset();
-});
+$("#searchInput").addEventListener("input", e => { searchQuery = e.target.value; shopVisible = PAGE_SIZE; renderShop(); });
+$("#sortSelect").addEventListener("change", e => { sortMode = e.target.value; shopVisible = PAGE_SIZE; renderShop(); });
+$("#showMoreShop").onclick = () => { shopVisible += PAGE_SIZE; renderShop(); };
+$("#showMoreBest").onclick = () => { bestVisible += PAGE_SIZE; renderBest(); };
 
-/* ---------- التهيئة ---------- */
-$("#govSelect").innerHTML = '<option value="">اختر المحافظة…</option>' +
+/* ---------- init ---------- */
+$("#govSelect").innerHTML = '<option value="">Select governorate…</option>' +
   GOVERNORATES.map(g => `<option>${g}</option>`).join("");
 $("#year").textContent = new Date().getFullYear();
 cart = cart.filter(i => byId(i.id));
