@@ -2915,7 +2915,7 @@ function openProduct(id) {
   $("#productModalBody").innerHTML = `<div class="pm">
     <div class="pm-media"><img src="${imgUrl(p, 900)}" alt="${esc(p.name)} perfume"></div>
     <div class="pm-body">
-      ${p.best ? '<span class="pm-badge">⭐ Best Seller</span>' : ""}
+      ${p.best ? '<span class="pm-badge">★ Best Seller</span>' : ""}
       <h2 class="pm-name">${esc(p.name)}</h2>
       ${p.inspired ? `<p class="pm-inspired">Inspired by <strong>${esc(p.inspired)}</strong></p>` : ""}
       ${(n.top || n.heart || n.base) ? `<div class="notes">

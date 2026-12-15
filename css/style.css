@@ -166,7 +166,7 @@ h1,h2{font-family:'Playfair Display',serif;line-height:1.2}
 .modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:grid;place-items:center;padding:1rem;overflow-y:auto}
 .modal[hidden]{display:none}
 .modal-card{position:relative;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:22px;width:min(560px,100%);max-height:92dvh;overflow-y:auto;padding:1.8rem;box-shadow:var(--shadow)}
-.product-card-modal{width:min(860px,100%);padding:0;overflow:hidden}
+.product-card-modal{width:min(860px,100%);padding:0;overflow-y:auto;max-height:94dvh;-webkit-overflow-scrolling:touch}
 .modal-close{position:absolute;top:.8rem;right:.8rem;z-index:5;background:rgba(0,0,0,.8);color:#ffffff}
 .modal-title{font-size:1.9rem;margin-bottom:1rem}
 .pm{display:grid;grid-template-columns:1fr 1fr}
@@ -176,9 +176,9 @@ h1,h2{font-family:'Playfair Display',serif;line-height:1.2}
 .pm-name{font-family:'Playfair Display',serif;font-size:2rem;line-height:1.25}
 .pm-inspired{color:var(--muted)}
 .pm-badge{font-size:.78rem;font-weight:800;color:#000000;letter-spacing:.08em;text-transform:uppercase}
-.notes{display:flex;flex-direction:column;gap:.45rem;margin:.6rem 0}
-.note{display:flex;gap:.7rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.55rem .9rem}
-.note strong{color:#000000;white-space:nowrap}
+.notes{display:flex;flex-direction:column;gap:.3rem;margin:.6rem 0;line-height:1.55}
+.note{display:block;background:transparent;border:none;border-radius:0;padding:.1rem 0}
+.note strong{color:#000000;white-space:nowrap;margin-right:.5rem}
 .pm-price{font-size:1.5rem;font-weight:900;margin-top:.4rem}
 .pm-actions{display:flex;gap:.7rem;align-items:stretch;margin-top:.8rem}
 .pm-actions .qty{margin:0;padding:.2rem .7rem}
@@ -199,7 +199,7 @@ h1,h2{font-family:'Playfair Display',serif;line-height:1.2}
 .toast{position:fixed;bottom:1.4rem;left:50%;transform:translateX(-50%);z-index:90;background:var(--toast-bg);color:var(--toast-text);font-weight:800;padding:.8rem 1.6rem;border-radius:999px;border:1px solid #333333;box-shadow:var(--shadow);max-width:92vw;text-align:center}
 
 /* floating WhatsApp button */
-.wa-float{position:fixed;bottom:18px;left:18px;z-index:90;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.35);text-decoration:none;transition:transform .2s}
+.wa-float{position:fixed;bottom:18px;left:18px;z-index:60;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.35);text-decoration:none;transition:transform .2s}
 .wa-float:hover{transform:translateY(-2px)}
 @media(max-width:640px){.wa-float span{display:none}.wa-float{padding:14px}}
 
@@ -211,7 +211,7 @@ h1,h2{font-family:'Playfair Display',serif;line-height:1.2}
   .nav-links{display:none}
   .footer-grid{grid-template-columns:1fr 1fr}
   .pm{grid-template-columns:1fr}
-  .pm-media{min-height:300px;max-height:380px}
+  .pm-media{min-height:260px;max-height:320px}
 }
 @media(max-width:640px){
   /* phone: exactly 2 perfumes per row */
