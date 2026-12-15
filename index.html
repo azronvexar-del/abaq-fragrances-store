@@ -44,6 +44,7 @@ try{var t=localStorage.getItem("abaq_theme");if(t==="light"||t==="dark")document
   <nav class="nav-links" aria-label="Main">
     <a href="#best">Best Sellers</a>
     <a href="#shop">Shop</a>
+    <a href="#collections">Collections</a>
     <a href="#contact">Contact</a>
   </nav>
   <div class="nav-actions">
@@ -66,25 +67,18 @@ try{var t=localStorage.getItem("abaq_theme");if(t==="light"||t==="dark")document
 </header>
 
 <main>
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">ABAQ FRAGRANCES</p>
-      <h1>Your scent,<br><em>your signature.</em></h1>
-      <p class="hero-sub">90 luxury perfumes inspired by iconic scents — 50ml &amp; 100ml.</p>
-      <a class="btn btn-gold" href="#shop">Shop Now</a>
-    </div>
-    <div class="hero-media" aria-hidden="true">
-      <figure class="hero-img main"><img src="https://cdn.shopify.com/s/files/1/1038/2272/1156/files/1000087878.png?width=900" alt="" loading="eager"></figure>
-      <figure class="hero-img side top"><img src="https://cdn.shopify.com/s/files/1/1038/2272/1156/collections/1000180479.jpg?width=700" alt="" loading="lazy"></figure>
-      <figure class="hero-img side bottom"><img src="https://cdn.shopify.com/s/files/1/1038/2272/1156/collections/1000180473.jpg?width=700" alt="" loading="lazy"></figure>
+  <!-- BANNER -->
+  <section class="banner">
+    <img class="banner-img" src="https://cdn.shopify.com/s/files/1/1038/2272/1156/collections/1000180476.jpg?width=1920" alt="ABAQ Fragrances" loading="eager">
+    <div class="banner-overlay">
+      <h1>Your scent, your signature.</h1>
+      <a class="btn btn-gold" href="#best">Shop Now</a>
     </div>
   </section>
 
   <!-- BEST SELLERS -->
   <section class="section" id="best">
-    <div class="section-head">
-      <p class="eyebrow">Best Sellers</p>
+    <div class="section-head left">
       <h2>Best Sellers</h2>
     </div>
     <div class="grid" id="bestGrid"></div>
@@ -93,9 +87,8 @@ try{var t=localStorage.getItem("abaq_theme");if(t==="light"||t==="dark")document
 
   <!-- SHOP -->
   <section class="section alt" id="shop">
-    <div class="section-head">
-      <p class="eyebrow">Shop All</p>
-      <h2>All Perfumes</h2>
+    <div class="section-head left">
+      <h2>Shop All</h2>
       <p class="section-sub" id="shopCount"></p>
     </div>
     <div class="shop-tools">
@@ -114,12 +107,47 @@ try{var t=localStorage.getItem("abaq_theme");if(t==="light"||t==="dark")document
     </div>
     <div class="chips" id="filterChips" role="tablist" aria-label="Filter products">
       <button class="chip active" data-filter="all">All</button>
-      <button class="chip" data-filter="best">⭐ Best Sellers</button>
+      <button class="chip" data-filter="best">Best Sellers</button>
+      <button class="chip" data-filter="men">Men's</button>
+      <button class="chip" data-filter="women">Women's</button>
+      <button class="chip" data-filter="unisex">Unisex</button>
       <button class="chip" data-filter="fav">♥ Favorites</button>
     </div>
     <div class="grid" id="shopGrid"></div>
     <p class="empty" id="shopEmpty" hidden>No perfumes match your search.</p>
     <div class="center"><button class="btn btn-gold" id="showMoreShop">Show More</button></div>
+  </section>
+  <!-- REVIEWS -->
+  <section class="section reviews" id="reviews">
+    <div class="section-head">
+      <h2>REVIEWS</h2>
+    </div>
+    <div class="review-cta">
+      <p class="review-stars" aria-hidden="true">★★★★★</p>
+      <p>Tried an ABAQ perfume? Share your experience with us.</p>
+      <a class="btn btn-gold" href="https://wa.me/201558585433?text=Hi%20ABAQ%2C%20here%20is%20my%20review%3A%20" target="_blank" rel="noopener">Share Your Review on WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- COLLECTIONS -->
+  <section class="section alt" id="collections">
+    <div class="section-head left">
+      <h2>Collections</h2>
+    </div>
+    <div class="collections-grid">
+      <button class="collection-card" data-collection="men" aria-label="Shop Men's Fragrances">
+        <img src="https://cdn.shopify.com/s/files/1/1038/2272/1156/collections/1000180473.jpg?width=1000" alt="Men's Fragrances" loading="lazy">
+        <span>Men's Fragrances</span>
+      </button>
+      <button class="collection-card" data-collection="women" aria-label="Shop Women's Fragrances">
+        <img src="https://cdn.shopify.com/s/files/1/1038/2272/1156/collections/1000180479.jpg?width=1000" alt="Women's Fragrances" loading="lazy">
+        <span>Women's Fragrances</span>
+      </button>
+      <button class="collection-card" data-collection="unisex" aria-label="Shop Unisex Fragrances">
+        <img src="https://cdn.shopify.com/s/files/1/1038/2272/1156/collections/1000180476.jpg?width=1000" alt="Unisex Fragrances" loading="lazy">
+        <span>Unisex Fragrances</span>
+      </button>
+    </div>
   </section>
 </main>
 
@@ -133,7 +161,8 @@ try{var t=localStorage.getItem("abaq_theme");if(t==="light"||t==="dark")document
     <nav aria-label="Store">
       <h3>Store</h3>
       <a href="#best">Best Sellers</a>
-      <a href="#shop">All Perfumes</a>
+      <a href="#shop">Shop All</a>
+      <a href="#collections">Collections</a>
     </nav>
     <nav aria-label="Policies">
       <h3>Policies</h3>

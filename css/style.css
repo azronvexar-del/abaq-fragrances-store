@@ -62,23 +62,17 @@ html[data-theme="light"] .nav-links a:hover{color:#8a6d2f}
 html[data-theme="dark"] .icon-moon{display:none}
 html[data-theme="light"] .icon-sun{display:none}
 
-/* hero */
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;padding:clamp(2.5rem,7vw,5rem) clamp(1rem,5vw,4rem);background:var(--hero-bg);color:var(--hero-text)}
-.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:600;margin:.6rem 0}
-.hero h1 em{color:var(--gold);font-style:italic}
-.hero-sub{color:var(--hero-sub);font-size:clamp(1rem,2vw,1.15rem);max-width:32rem;margin-bottom:1.8rem}
-.hero-media{position:relative;min-height:440px}
-.hero-img{position:absolute;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
-.hero-img img{width:100%;height:100%;object-fit:cover}
-.hero-img.main{left:8%;top:0;width:62%;height:92%;z-index:2}
-.hero-img.side{width:44%;height:46%}
-.hero-img.side.top{right:0;top:4%}
-.hero-img.side.bottom{right:2%;bottom:0}
+/* banner (full-width image, MIXI-style) */
+.banner{position:relative;width:100%;height:min(78vh,640px);min-height:380px;overflow:hidden;background:#0b0a08}
+.banner-img{width:100%;height:100%;object-fit:cover;object-position:center}
+.banner-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:1.1rem;padding:clamp(1.5rem,5vw,4rem);background:linear-gradient(to top,rgba(5,4,2,.72),rgba(5,4,2,.12) 55%,transparent)}
+.banner-overlay h1{color:#f6f0e3;font-size:clamp(1.9rem,5vw,3.4rem);font-weight:600;text-shadow:0 2px 18px rgba(0,0,0,.6)}
 
 /* sections */
 .section{padding:clamp(2.5rem,6vw,4.5rem) clamp(1rem,5vw,4rem)}
 .section.alt{background:var(--bg-alt)}
 .section-head{text-align:center;margin-bottom:2rem}
+.section-head.left{text-align:left}
 .section-head h2{font-size:clamp(1.9rem,4.5vw,2.8rem);margin:.4rem 0}
 .section-sub{color:var(--muted)}
 
@@ -92,16 +86,29 @@ html[data-theme="light"] .icon-sun{display:none}
 .fav-btn{position:absolute;top:.6rem;right:.6rem;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,253,247,.92);font-size:1.05rem;color:#b09a6d;display:grid;place-items:center;transition:.2s}
 .fav-btn.active{color:#c0392b;border-color:#e6b0aa}
 .card-body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
-.card-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600;letter-spacing:.04em;cursor:pointer;line-height:1.3}
+.card-name{font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:.02em;cursor:pointer;line-height:1.3}
 .card-name:hover{color:var(--gold)}
 .card-inspired{color:var(--muted);font-size:.85rem;line-height:1.45}
 .size-toggle{display:flex;gap:.45rem;margin-top:.45rem}
 .size-toggle button{flex:1;padding:.42rem;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:800;font-size:.88rem;color:var(--muted);transition:.2s}
 .size-toggle button.active{background:var(--chip-active-bg);color:var(--chip-active-text);border-color:var(--chip-active-bg)}
 .card-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;padding-top:.7rem}
-.price{font-weight:900;font-size:1.1rem;white-space:nowrap}
-.add-btn{background:linear-gradient(135deg,var(--gold-2),var(--gold));border:none;border-radius:999px;padding:.6rem 1.15rem;font-weight:900;color:#241a05;transition:.2s;white-space:nowrap}
+.price{font-weight:600;font-size:.98rem;color:var(--muted);white-space:nowrap;margin-top:.15rem}
+.add-btn{background:linear-gradient(135deg,var(--gold-2),var(--gold));border:none;border-radius:999px;padding:.65rem 1.15rem;font-weight:900;color:#241a05;transition:.2s;white-space:nowrap}
+.card-body .add-btn{width:100%;margin-top:auto}
 .add-btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(201,164,92,.4)}
+
+/* reviews */
+.review-cta{max-width:640px;margin:0 auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:2.2rem 1.6rem;display:flex;flex-direction:column;align-items:center;gap:.9rem}
+.review-stars{color:var(--gold);font-size:1.5rem;letter-spacing:.35em}
+.review-cta p{color:var(--muted);font-size:1.05rem}
+
+/* collections (large image cards, MIXI-style) */
+.collections-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.collection-card{position:relative;border:none;padding:0;border-radius:var(--radius);overflow:hidden;cursor:pointer;aspect-ratio:4/5;background:var(--media-bg);text-align:left}
+.collection-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.collection-card:hover img{transform:scale(1.05)}
+.collection-card span{position:absolute;left:0;right:0;bottom:0;padding:2.6rem 1.2rem 1.1rem;color:#f6f0e3;font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:600;background:linear-gradient(to top,rgba(5,4,2,.78),transparent)}
 
 /* shop tools */
 .shop-tools{display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between;margin-bottom:1.1rem}
@@ -194,8 +201,6 @@ html[data-theme="light"] .icon-sun{display:none}
 }
 @media(max-width:900px){
   .nav-links{display:none}
-  .hero{grid-template-columns:1fr}
-  .hero-media{min-height:360px}
   .footer-grid{grid-template-columns:1fr 1fr}
   .pm{grid-template-columns:1fr}
   .pm-media{min-height:300px;max-height:380px}
@@ -204,14 +209,16 @@ html[data-theme="light"] .icon-sun{display:none}
   /* phone: exactly 2 perfumes per row */
   .grid{grid-template-columns:repeat(2,1fr);gap:.8rem}
   .card-body{padding:.75rem}
-  .card-name{font-size:.98rem}
+  .card-name{font-size:.92rem}
   .card-inspired{font-size:.76rem}
   .card-badge{font-size:.62rem;padding:.18rem .5rem}
   .fav-btn{width:32px;height:32px;font-size:.9rem}
   .size-toggle button{font-size:.78rem;padding:.35rem}
   .add-btn{padding:.5rem .8rem;font-size:.85rem}
-  .price{font-size:.95rem}
-  .hero-media{min-height:300px}
+  .price{font-size:.82rem}
+  .banner{height:52vh;min-height:300px}
+  .collections-grid{grid-template-columns:1fr}
+  .collection-card{aspect-ratio:16/10}
   .logo-text strong{font-size:1rem}
   .logo-img{height:38px}
   .icon-btn{width:40px;height:40px}

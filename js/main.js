@@ -2755,25 +2755,19 @@ $("#themeToggle").onclick = () => {
 
 /* ---------- product card ---------- */
 function cardHTML(p) {
-  const size = cardSize[p.id] || 50;
   const fav = favorites.includes(p.id);
+  const fromPrice = Math.min(p.p50, p.p100);
+  const fromSize = p.p50 <= p.p100 ? 50 : 100;
   return `<article class="card" data-id="${p.id}">
     <div class="card-media" data-action="details" role="button" aria-label="Details of ${esc(p.name)}">
       <img src="${imgUrl(p)}" alt="${esc(p.name)} perfume" loading="lazy">
-      ${p.best ? '<span class="card-badge">⭐ Best Seller</span>' : ""}
       <button class="fav-btn ${fav ? "active" : ""}" data-action="fav" aria-label="Favorite">${fav ? "♥" : "♡"}</button>
     </div>
     <div class="card-body">
       <h3 class="card-name" data-action="details">${esc(p.name)}</h3>
       ${p.inspired ? `<p class="card-inspired">Inspired by ${esc(p.inspired)}</p>` : ""}
-      <div class="size-toggle" role="group" aria-label="Choose size">
-        <button data-action="size" data-size="50" class="${size === 50 ? "active" : ""}">50ml</button>
-        <button data-action="size" data-size="100" class="${size === 100 ? "active" : ""}">100ml</button>
-      </div>
-      <div class="card-foot">
-        <span class="price">${fmt(priceOf(p, size))}</span>
-        <button class="add-btn" data-action="add">Add</button>
-      </div>
+      <p class="price">From LE ${fromPrice.toLocaleString("en-US")}.00 EGP</p>
+      <button class="add-btn" data-action="add" data-size="${fromSize}">Add to Cart</button>
     </div>
   </article>`;
 }
@@ -2788,6 +2782,7 @@ function visibleProducts() {
   let list = [...PRODUCTS];
   if (activeFilter === "best") list = list.filter(p => p.best);
   else if (activeFilter === "fav") list = list.filter(p => favorites.includes(p.id));
+  else if (["men", "women", "unisex"].includes(activeFilter)) list = list.filter(p => p.cat === activeFilter);
   if (searchQuery) {
     const q = searchQuery.trim().toLowerCase();
     list = list.filter(p =>
@@ -3008,7 +3003,7 @@ document.addEventListener("click", e => {
     const id = card.dataset.id, action = actionEl.dataset.action;
     if (action === "fav") { e.stopPropagation(); toggleFav(id); }
     else if (action === "size") { cardSize[id] = +actionEl.dataset.size; renderBest(); renderShop(); }
-    else if (action === "add") { addToCart(id, cardSize[id] || 50); openCart(); }
+    else if (action === "add") { addToCart(id, +actionEl.dataset.size || 50); openCart(); }
     else if (action === "details") openProduct(id);
     return;
   }
@@ -3044,6 +3039,7 @@ $("#copyOrderBtn").onclick = async () => {
 $("#navSearch").onclick = () => { $("#shop").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("#searchInput").focus(), 500); };
 $("#navFav").onclick = () => setFilter("fav", true);
 $$("#filterChips .chip").forEach(c => c.onclick = () => setFilter(c.dataset.filter));
+$$(".collection-card").forEach(c => c.onclick = () => setFilter(c.dataset.collection, true));
 $("#searchInput").addEventListener("input", e => { searchQuery = e.target.value; shopVisible = PAGE_SIZE; renderShop(); });
 $("#sortSelect").addEventListener("change", e => { sortMode = e.target.value; shopVisible = PAGE_SIZE; renderShop(); });
 $("#showMoreShop").onclick = () => { shopVisible += PAGE_SIZE; renderShop(); };

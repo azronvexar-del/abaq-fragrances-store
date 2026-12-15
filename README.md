@@ -21,15 +21,19 @@ README.md
 - **Dark mode (default) / Light mode** toggle (sun/moon) in the nav; the choice is
   saved in `localStorage` (`abaq_theme`) and applied before first paint — no flash.
   Black & gold identity in both themes (light = ivory/white).
-- Short home page: brief hero, Best Sellers, shop grid, compact footer.
-  Brand logo image (from the original store) in the nav and footer.
+- MIXI-style layout: full-width image banner, Best Sellers grid, Shop All,
+  REVIEWS (WhatsApp review CTA, no invented ratings), then Collections
+  (Men's / Women's / Unisex large image cards that filter the shop).
+  Transparent brand script logo alone in the nav, no text beside it.
 - Product grid: **2 columns on phones**, 3 on tablets, 4 on desktop.
   Shows **8 products first** with a **Show More** button (+8 each click) in both
   Best Sellers and the shop; the counter resets on search/filter/sort.
-- Search (name / inspired-by / tags), filters (All / Best Sellers / Favorites),
+- Search (name / inspired-by / tags), filters (All / Best Sellers / Men's /
+  Women's / Unisex / Favorites),
   sort by featured / price / name.
-- Product card with real image, 50ml/100ml size toggle with price, details modal
-  (inspired-by + top/heart/base notes in English from the original store data).
+- MIXI-style product card: square image, bold name, "Inspired by ...",
+  "From LE x.00 EGP" and a quick Add to Cart; size choice (50ml/100ml) and
+  notes live in the details modal.
 - Favorites and a cart drawer (quantities, remove, subtotal/total) saved in
   `localStorage`.
 - Checkout form (Name / Phone / Governorate / Address / Notes) that generates an
@@ -58,8 +62,8 @@ format without `+`); orders open in `wa.me` with the order text prefilled.
 - Prices are copied exactly from the original store, including the anomaly
   (one of the two **DARK NOIR** products: 50ml = 1000 EGP, 100ml = 600 EGP —
   to review with the store owner).
-- Product `cat` (men/women/unisex) remains in the data for reference, but
-  collections and category filters are no longer shown in the UI.
+- Product `cat` (men/women/unisex) drives the Collections cards and the
+  Men's/Women's/Unisex shop filters.
 - WhatsApp order number 01558585433 was provided by the store owner;
   no social links were confirmed, so none were invented.
 
