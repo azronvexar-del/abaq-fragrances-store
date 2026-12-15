@@ -44,7 +44,8 @@ h1,h2{font-family:'Playfair Display',serif;line-height:1.2}
 /* nav */
 .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem clamp(1rem,4vw,3rem);background:var(--nav-bg);backdrop-filter:blur(10px);color:var(--nav-text);border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:.7rem}
-.logo-img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold);background:#fff}
+.logo-img{height:46px;width:auto;object-fit:contain;background:transparent}
+html[data-theme="dark"] .logo-img{filter:invert(1)}
 .logo-text{display:flex;flex-direction:column;line-height:1.15}
 .logo-text strong{font-family:'Cinzel',serif;letter-spacing:.42em;font-size:1.25rem}
 .logo-text small{letter-spacing:.28em;font-size:.58rem;color:var(--gold);font-weight:700}
@@ -212,7 +213,7 @@ html[data-theme="light"] .icon-sun{display:none}
   .price{font-size:.95rem}
   .hero-media{min-height:300px}
   .logo-text strong{font-size:1rem}
-  .logo-img{width:40px;height:40px}
+  .logo-img{height:38px}
   .icon-btn{width:40px;height:40px}
   .footer-grid{grid-template-columns:1fr}
   .section{padding:2.2rem 1rem}
