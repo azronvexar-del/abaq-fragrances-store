@@ -44,7 +44,7 @@ h1,h2{font-family:'Playfair Display',serif;line-height:1.2}
 .badge{position:absolute;top:2px;right:2px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#000000;color:#ffffff;font-size:.7rem;font-weight:900;display:grid;place-items:center}
 
 /* banner (full-width image, MIXI-style) */
-".banner{position:relative;width:100%;height:min(86vh,760px);min-height:420px;overflow:hidden;background:#000000}
+.banner{position:relative;width:100%;height:min(86vh,760px);min-height:420px;overflow:hidden;background:#000000}
 .banner::before{content:"";position:absolute;inset:-40px;background:url("../assets/images/unisex.jpg") center/cover no-repeat;filter:blur(28px) brightness(.75);transform:scale(1.08)}
 .banner-img{position:relative;width:100%;height:100%;object-fit:contain;object-position:center}
 .banner-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:1.1rem;padding:clamp(1.5rem,5vw,4rem);background:linear-gradient(to top,rgba(5,4,2,.72),rgba(5,4,2,.12) 55%,transparent)}
