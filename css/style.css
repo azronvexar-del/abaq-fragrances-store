@@ -49,8 +49,12 @@ h1,h2{font-family:'Playfair Display',serif;line-height:1.2}
 .banner-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:1.1rem;padding:clamp(1.5rem,5vw,4rem);background:linear-gradient(to top,rgba(5,4,2,.72),rgba(5,4,2,.12) 55%,transparent)}
 
 /* offers bar (black strip under banner) */
-.offers-bar{background:#000000;color:#ffffff;text-align:center;padding:.85rem 1rem;font-size:.98rem;display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap}
-.offers-bar strong{font-weight:900}
+.offers-bar{background:#000000;color:#ffffff;overflow:hidden;padding:.7rem 0;font-size:.98rem;white-space:nowrap}
+.offers-track{display:flex;width:max-content;animation:offers-marquee 28s linear infinite}
+.offers-group{display:flex;align-items:center;gap:2.2rem;padding-right:2.2rem}
+.offers-item strong{font-weight:900}
+@keyframes offers-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.offers-track{animation:none}}
 .offers-sep{opacity:.6}
 
 /* sections */
@@ -67,6 +71,9 @@ h1,h2{font-family:'Playfair Display',serif;line-height:1.2}
 .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#000000}
 .card-media{position:relative;aspect-ratio:1/1;background:var(--media-bg);cursor:pointer}
 .card-media img{width:100%;height:100%;object-fit:cover}
+.quick-view-btn{position:absolute;left:50%;bottom:.8rem;transform:translateX(-50%);background:#000000;color:#ffffff;border:none;border-radius:999px;padding:.55rem 1.3rem;font-family:inherit;font-weight:800;font-size:.88rem;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);opacity:0;transition:opacity .2s,transform .2s;white-space:nowrap}
+.card:hover .quick-view-btn,.card:focus-within .quick-view-btn{opacity:1}
+@media(hover:none){.quick-view-btn{opacity:1}}
 .card-badge{position:absolute;top:.7rem;left:.7rem;background:#000000;color:#ffffff;font-size:.72rem;font-weight:800;padding:.22rem .7rem;border-radius:999px}
 .card-body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
 .card-name{font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:.02em;cursor:pointer;line-height:1.3}
@@ -121,7 +128,7 @@ h1,h2{font-family:'Playfair Display',serif;line-height:1.2}
 /* footer */
 .footer{background:var(--footer-bg);color:var(--footer-text);padding:3rem clamp(1rem,5vw,4rem) 0;border-top:1px solid var(--line)}
 .footer .logo-text strong{color:#ffffff}
-.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2rem;padding-bottom:2.2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;padding-bottom:2.2rem}
 .footer h3{color:#ffffff;margin-bottom:.9rem;font-size:1.05rem}
 .footer nav{display:flex;flex-direction:column;gap:.45rem}
 .footer a:hover{color:#cccccc}
@@ -236,5 +243,5 @@ h1,h2{font-family:'Playfair Display',serif;line-height:1.2}
   .icon-btn{width:40px;height:40px}
   .footer-grid{grid-template-columns:1fr}
   .section{padding:2.2rem 1rem}
-  .offers-bar{font-size:.85rem;gap:.35rem}
+  .offers-bar{font-size:.85rem}
 }

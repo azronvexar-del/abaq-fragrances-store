@@ -12,7 +12,8 @@ const CONFIG = {
 };
 
 /* Product data (90 products) — name, category, best-seller flag,
-   CDN image filename, 50/100ml prices, inspired-by & notes */
+   CDN image filename, 50/100ml prices, inspired-by, 4 search fields
+   (originalEn/originalAr/displayEn/displayAr) & notes */
 const PRODUCTS = [
  {
   "id": "valora",
@@ -24,14 +25,15 @@ const PRODUCTS = [
   "p50": 575,
   "p100": 900,
   "inspired": "God of Fire",
+  "originalEn": "God of Fire",
+  "originalAr": "جود أوف فاير",
+  "displayEn": "VALORA",
+  "displayAr": "فالورا",
   "notes": {
    "top": "Mango, Lemon, Ginger, Pink Berries",
    "heart": "Blue Coumarin, Jasmine, Dry Woods",
    "base": "Oud, Nagarmotha, Musk, Amber"
-  },
-  "tags": [
-   "god of fire جود أوف فاير"
-  ]
+  }
  },
  {
   "id": "oud-royale",
@@ -43,14 +45,15 @@ const PRODUCTS = [
   "p50": 875,
   "p100": 1500,
   "inspired": "Alexandria II",
+  "originalEn": "Alexandria II",
+  "originalAr": "ألكسندريا 2",
+  "displayEn": "OUD ROYALE",
+  "displayAr": "عود رويال",
   "notes": {
    "top": "Apple, Cinnamon, Lavender, Rosewood",
    "heart": "Cedarwood, Lily of the Valley, Bulgarian Rose",
    "base": "Amber, Laotian Oud, Musk, Sandalwood, Vanilla"
-  },
-  "tags": [
-   "Alexanderia 2 ألكسندريا ٢"
-  ]
+  }
  },
  {
   "id": "vanille-blanc",
@@ -62,14 +65,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1000,
   "inspired": "Vanilla Powder",
+  "originalEn": "Vanilla Powder",
+  "originalAr": "فانيليا باودر",
+  "displayEn": "VANILLE BLANC",
+  "displayAr": "فانيليا بلان",
   "notes": {
    "top": "Coconut Powder, Heliotrope",
    "heart": "Madagascar Vanilla",
    "base": "Palo Santo, White Musk"
-  },
-  "tags": [
-   "vanilla boder فانيليا باودر"
-  ]
+  }
  },
  {
   "id": "amber-etoile",
@@ -81,14 +85,15 @@ const PRODUCTS = [
   "p50": 775,
   "p100": 1400,
   "inspired": "Louis Vuitton Stellar Times",
+  "originalEn": "Louis Vuitton Stellar Times",
+  "originalAr": "لويس فيتون ستيلار تايمز",
+  "displayEn": "AMBER ÉTOILE",
+  "displayAr": "أمبر إتوال",
   "notes": {
    "top": "Bergamot – Grapefruit – Citruses",
    "heart": "Rose – Jasmine – Iris",
    "base": "Musk – Cedarwood – Sandalwood – Amber"
-  },
-  "tags": [
-   "steller times"
-  ]
+  }
  },
  {
   "id": "caramel",
@@ -100,14 +105,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 900,
   "inspired": "Bianco Latte",
+  "originalEn": "Bianco Latte",
+  "originalAr": "بيانكو لاتيه",
+  "displayEn": "CARAMEL",
+  "displayAr": "كراميل",
   "notes": {
    "top": "Caramel",
    "heart": "Honey, Coumarin",
    "base": "Vanilla, White Musk"
-  },
-  "tags": [
-   "bianco latte بيانكو لاتيه"
-  ]
+  }
  },
  {
   "id": "qadar",
@@ -119,15 +125,15 @@ const PRODUCTS = [
   "p50": 725,
   "p100": 1300,
   "inspired": "Megamare – Orto Parisi",
+  "originalEn": "Megamare – Orto Parisi",
+  "originalAr": "ميجامار أورتو باريسي",
+  "displayEn": "QADAR",
+  "displayAr": "قدر",
   "notes": {
    "top": "Bergamot, Lemon",
    "heart": "Seaweed, Calone, Hedione",
    "base": "Musk, Ambroxan, Cedarwood"
-  },
-  "tags": [
-   "Megamare",
-   "ميجامير"
-  ]
+  }
  },
  {
   "id": "summer-storm",
@@ -139,15 +145,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 1000,
   "inspired": "Summer Hammer – Lorenzo Pazzaglia",
+  "originalEn": "Summer Hammer – Lorenzo Pazzaglia",
+  "originalAr": "سمر هامر لورينزو باتزاليا",
+  "displayEn": "SUMMER STORM",
+  "displayAr": "سمر ستورم",
   "notes": {
    "top": "Mango, Pineapple, Coconut, Tropical Notes, Bergamot, White Rum",
    "heart": "Coconut Milk, Marine Notes, White Flowers",
    "base": "Vetiver, Musk, Sandalwood, Indian Amber"
-  },
-  "tags": [
-   "Summer Hammer",
-   "صمر همر"
-  ]
+  }
  },
  {
   "id": "oud-passion",
@@ -159,15 +165,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1050,
   "inspired": "Oud Maracujá – Maison Crivelli",
+  "originalEn": "Oud Maracujá – Maison Crivelli",
+  "originalAr": "عود ماراكويا ميزون كريفيلي",
+  "displayEn": "OUD PASSION",
+  "displayAr": "عود باشن",
   "notes": {
    "top": "Passion Fruit, Fruity Notes, Saffron, Turkish Rose",
    "heart": "Oud, Benzoin, Indonesian Patchouli",
    "base": "Leather, Akigalawood, Amber, Vanilla, Labdanum"
-  },
-  "tags": [
-   "Oud Maracujá",
-   "عود ماركوجا"
-  ]
+  }
  },
  {
   "id": "bareeq",
@@ -179,14 +185,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 1000,
   "inspired": "Madawi – Arabian Oud",
+  "originalEn": "Madawi – Arabian Oud",
+  "originalAr": "مضاوي العربية للعود",
+  "displayEn": "Bareeq",
+  "displayAr": "بريق",
   "notes": {
    "top": "Peach, Apple Blossom",
    "heart": "Pineapple Blossom",
    "base": "Wild Rose, Musk, Patchouli"
-  },
-  "tags": [
-   "مضاوي madwi"
-  ]
+  }
  },
  {
   "id": "pink-charm",
@@ -198,15 +205,15 @@ const PRODUCTS = [
   "p50": 625,
   "p100": 1000,
   "inspired": "Burberry Her – Burberry",
+  "originalEn": "Burberry Her – Burberry",
+  "originalAr": "بربري هير بربري",
+  "displayEn": "PINK CHARM",
+  "displayAr": "بينك تشارم",
   "notes": {
    "top": "Strawberry, Raspberry, Blackberry",
    "heart": "Jasmine, Violet",
    "base": "Musk, Vanilla, Amber"
-  },
-  "tags": [
-   "Burberry Her",
-   "بربري هير"
-  ]
+  }
  },
  {
   "id": "imperial-legacy",
@@ -218,15 +225,15 @@ const PRODUCTS = [
   "p50": 650,
   "p100": 1200,
   "inspired": "Hacivat – Nishane",
+  "originalEn": "Hacivat – Nishane",
+  "originalAr": "هاسيفات نيشان",
+  "displayEn": "IMPERIAL LEGACY",
+  "displayAr": "إمبريال ليجاسي",
   "notes": {
    "top": "Bergamot, Pineapple, Grapefruit",
    "heart": "Jasmine, Patchouli, Cedarwood",
    "base": "Clearwood, Oakmoss, Dry Timberwood"
-  },
-  "tags": [
-   "Hacivat Nishane",
-   "هاسيفات نيشان"
-  ]
+  }
  },
  {
   "id": "blue-oasis",
@@ -238,15 +245,15 @@ const PRODUCTS = [
   "p50": 550,
   "p100": 1000,
   "inspired": "Khamrah Waha – Lattafa",
+  "originalEn": "Khamrah Waha – Lattafa",
+  "originalAr": "خمرة واحة لطافة",
+  "displayEn": "BLUE OASIS",
+  "displayAr": "بلو أويسيس",
   "notes": {
    "top": "Bergamot, Juniper, Yuzu, Ginger",
    "heart": "Iris, Cucumber, Sage, Sea Salt Accord",
    "base": "Akigalawood, Tonka Bean, Vanilla, Musk, Ambrofix"
-  },
-  "tags": [
-   "Khamrah Waha",
-   "خمرة واحة"
-  ]
+  }
  },
  {
   "id": "citrus-harmony",
@@ -258,39 +265,15 @@ const PRODUCTS = [
   "p50": 775,
   "p100": 1400,
   "inspired": "Symphony – Louis Vuitton",
+  "originalEn": "Symphony – Louis Vuitton",
+  "originalAr": "سيمفوني لويس فيتون",
+  "displayEn": "CITRUS HARMONY",
+  "displayAr": "سيترس هارموني",
   "notes": {
    "top": "Grapefruit, Bergamot",
    "heart": "Ginger, Orange",
    "base": "Not separately specified by the original house"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Bergamot",
-   "Citrus Fragrance",
-   "Citrus Harmony",
-   "Fresh Perfume",
-   "Ginger",
-   "Grapefruit",
-   "Louis Vuitton",
-   "Luxury Perfume",
-   "LV Inspired",
-   "Orange",
-   "Summer Fragrance",
-   "Symphony",
-   "Unisex Perfume",
-   "عطر سيمفوني",
-   "عطر لويس فيتون",
-   "عطور البرتقال",
-   "عطور البرغموت",
-   "عطور الجريب فروت",
-   "عطور الحمضيات",
-   "عطور الزنجبيل",
-   "عطور صيفية",
-   "عطور عبق",
-   "عطور فاخرة",
-   "عطور للجنسين",
-   "عطور منعشة"
-  ]
+  }
  },
  {
   "id": "purple-aura",
@@ -302,15 +285,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 1000,
   "inspired": "Alien – Mugler",
+  "originalEn": "Alien – Mugler",
+  "originalAr": "أليان موجلر",
+  "displayEn": "PURPLE AURA",
+  "displayAr": "بيربل أورا",
   "notes": {
    "top": "Jasmine Sambac",
    "heart": "Cashmeran Wood",
    "base": "White Amber"
-  },
-  "tags": [
-   "Alien Mugler",
-   "ألين موغلر"
-  ]
+  }
  },
  {
   "id": "golden-vanilla",
@@ -322,15 +305,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 900,
   "inspired": "Olympéa – Paco Rabanne",
+  "originalEn": "Olympéa – Paco Rabanne",
+  "originalAr": "أوليمبيا باكو رابان",
+  "displayEn": "GOLDEN VANILLA",
+  "displayAr": "جولدن فانيليا",
   "notes": {
    "top": "Green Mandarin, Water Jasmine, Ginger Flower",
    "heart": "Vanilla, Salt",
    "base": "Ambergris, Cashmere Wood, Sandalwood"
-  },
-  "tags": [
-   "Olympéa",
-   "أوليمبيا"
-  ]
+  }
  },
  {
   "id": "femme-paradox",
@@ -342,15 +325,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 900,
   "inspired": "Paradoxe – Prada",
+  "originalEn": "Paradoxe – Prada",
+  "originalAr": "بارادوكس برادا",
+  "displayEn": "FEMME PARADOX",
+  "displayAr": "فيم بارادوكس",
   "notes": {
    "top": "Pear, Tangerine, Bergamot",
    "heart": "Neroli, Orange Blossom, Jasmine Sambac",
    "base": "Bourbon Vanilla, Amber, White Musk, Benzoin"
-  },
-  "tags": [
-   "Prada Paradoxe",
-   "برادا بارادوكس"
-  ]
+  }
  },
  {
   "id": "pink-cloud",
@@ -362,38 +345,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 900,
   "inspired": "Yum Boujee Marshmallow | 81 – Kayali",
+  "originalEn": "Yum Boujee Marshmallow | 81 – Kayali",
+  "originalAr": "يم بوجي مارشميلو 81 كيالي",
+  "displayEn": "PINK CLOUD",
+  "displayAr": "بينك كلاود",
   "notes": {
    "top": "Strawberry, Nectarine, Italian Lemon, Freesia, Apple",
    "heart": "Marshmallow, Coconut, Orange Blossom",
    "base": "Whipped Vanilla, Pink Musk, Raspberry Sugar, Ambrox"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Coconut",
-   "Fruity Perfume",
-   "Gourmand Perfume",
-   "Kayali",
-   "Marshmallow Fragrance",
-   "Pink Cloud",
-   "Pink Musk",
-   "Raspberry Sugar",
-   "Strawberry Fragrance",
-   "Sweet Perfume",
-   "Vanilla Fragrance",
-   "Women's Perfume",
-   "Yum Boujee Marshmallow 81",
-   "عطر كايالي",
-   "عطر يم بوجي مارشميلو",
-   "عطور الفانيليا",
-   "عطور الفراولة",
-   "عطور المارشميلو",
-   "عطور جوز الهند",
-   "عطور حلوة",
-   "عطور سكرية",
-   "عطور عبق",
-   "عطور فاكهية",
-   "عطور نسائية"
-  ]
+  }
  },
  {
   "id": "vanilla-blush",
@@ -405,43 +365,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 900,
   "inspired": "Roses Vanille – Mancera",
+  "originalEn": "Roses Vanille – Mancera",
+  "originalAr": "روز فانيليا مانسيرا",
+  "displayEn": "VANILLA BLUSH",
+  "displayAr": "فانيليا بلش",
   "notes": {
    "top": "Italian Lemon",
    "heart": "Turkish Rose",
    "base": "Vanilla, Cedarwood, White Musk"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Cedarwood",
-   "Floral Fragrance",
-   "Gourmand Fragrance",
-   "Italian Lemon",
-   "Mancera",
-   "Mancera Inspired",
-   "Niche Fragrance",
-   "Romantic Perfume",
-   "Rose Fragrance",
-   "Roses Vanille",
-   "Sugar Rose",
-   "Sweet Perfume",
-   "Turkish Rose",
-   "Vanilla Fragrance",
-   "White Musk",
-   "Women's Perfume",
-   "عطر روزز فانيلا",
-   "عطر مانسيرا",
-   "عطور الفانيليا",
-   "عطور المسك الأبيض",
-   "عطور الورد",
-   "عطور الورد التركي",
-   "عطور حلوة",
-   "عطور رومانسية",
-   "عطور زهرية",
-   "عطور سكرية",
-   "عطور عبق",
-   "عطور نسائية",
-   "عطور نيش"
-  ]
+  }
  },
  {
   "id": "roman-desire",
@@ -453,40 +385,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 900,
   "inspired": "Donna Born in Roma Intense – Valentino",
+  "originalEn": "Donna Born in Roma Intense – Valentino",
+  "originalAr": "دونا بورن إن روما إنتنس فالنتينو",
+  "displayEn": "ROMAN DESIRE",
+  "displayAr": "رومان ديزاير",
   "notes": {
    "top": "Bourbon Vanilla",
    "heart": "Jasmine",
    "base": "Benzoin"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Amber Floral",
-   "Benzoin",
-   "Bourbon Vanilla",
-   "Donna Born in Roma Intense",
-   "Evening Perfume",
-   "Jasmine",
-   "Luxury Perfume",
-   "Roman Diva",
-   "Sweet Perfume",
-   "Valentino",
-   "Valentino Inspired",
-   "Vanilla Fragrance",
-   "Warm Fragrance",
-   "Women's Perfume",
-   "عطر دونا بورن إن روما إنتنس",
-   "عطر فالنتينو",
-   "عطور العنبر",
-   "عطور الفانيليا",
-   "عطور الياسمين",
-   "عطور حلوة",
-   "عطور دافئة",
-   "عطور زهرية",
-   "عطور عبق",
-   "عطور فاخرة",
-   "عطور مسائية",
-   "عطور نسائية"
-  ]
+  }
  },
  {
   "id": "vanilla-touch",
@@ -498,36 +405,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 900,
   "inspired": "Bare Vanilla – Victoria's Secret",
+  "originalEn": "Bare Vanilla – Victoria's Secret",
+  "originalAr": "بير فانيليا فيكتوريا سيكريت",
+  "displayEn": "VANILLA TOUCH",
+  "displayAr": "فانيليا تاتش",
   "notes": {
    "top": "Whipped Vanilla",
    "heart": "Creamy Vanilla Accord",
    "base": "Soft Cashmere"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Bare Vanilla",
-   "Everyday Perfume",
-   "Gourmand Fragrance",
-   "Soft Cashmere",
-   "Sweet Perfume",
-   "Vanilla Fragrance",
-   "Vanilla Touch",
-   "Victoria's Secret",
-   "Warm Fragrance",
-   "Whipped Vanilla",
-   "Women's Perfume",
-   "عطر بير فانيلا",
-   "عطر فيكتوريا سيكريت",
-   "عطور أنثوية",
-   "عطور الفانيليا",
-   "عطور الكشمير",
-   "عطور دافئة",
-   "عطور سكرية",
-   "عطور عبق",
-   "عطور ناعمة",
-   "عطور نسائية",
-   "عطور يومية"
-  ]
+  }
  },
  {
   "id": "blush-bloom",
@@ -539,45 +425,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 900,
   "inspired": "Delina – Parfums de Marly",
+  "originalEn": "Delina – Parfums de Marly",
+  "originalAr": "ديلينا بارفان دي مارلي",
+  "displayEn": "BLUSH BLOOM",
+  "displayAr": "بلش بلوم",
   "notes": {
    "top": "Lychee, Rhubarb, Bergamot",
    "heart": "Damascena Rose, Nutmeg",
    "base": "Cashmeran, Musk, Vetiver"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Bergamot",
-   "Cashmeran",
-   "Damascena Rose",
-   "Delina",
-   "Delina Inspired",
-   "Floral Fragrance",
-   "Fruity Perfume",
-   "Luxury Perfume",
-   "Lychee",
-   "Musk",
-   "Niche Fragrance",
-   "Nutmeg",
-   "Parfums de Marly",
-   "Rhubarb",
-   "Romantic Perfume",
-   "Rose Duchess",
-   "Vetiver",
-   "Women's Perfume",
-   "عطر بارفان دي مارلي",
-   "عطر ديلينا",
-   "عطور أنثوية",
-   "عطور الليتشي",
-   "عطور المسك",
-   "عطور الورد",
-   "عطور رومانسية",
-   "عطور زهرية",
-   "عطور عبق",
-   "عطور فاخرة",
-   "عطور فاكهية",
-   "عطور نسائية",
-   "عطور نيش"
-  ]
+  }
  },
  {
   "id": "golden-lady",
@@ -589,37 +445,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1000,
   "inspired": "Libre – Yves Saint Laurent",
+  "originalEn": "Libre – Yves Saint Laurent",
+  "originalAr": "ليبر إيف سان لوران",
+  "displayEn": "GOLDEN LADY",
+  "displayAr": "جولدن ليدي",
   "notes": {
    "top": "Lavender",
    "heart": "Orange Blossom",
    "base": "Bourbon Vanilla, Musk"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Bourbon Vanilla",
-   "Elegant Perfume",
-   "Floral Fragrance",
-   "Free Soul",
-   "Lavender",
-   "Libre",
-   "Luxury Perfume",
-   "Musk",
-   "Orange Blossom",
-   "Women's Perfume",
-   "YSL Inspired",
-   "Yves Saint Laurent",
-   "عطر إيف سان لوران",
-   "عطر ليبر",
-   "عطور أنثوية",
-   "عطور الفانيليا",
-   "عطور اللافندر",
-   "عطور المسك",
-   "عطور زهر البرتقال",
-   "عطور زهرية",
-   "عطور عبق",
-   "عطور فاخرة",
-   "عطور نسائية"
-  ]
+  }
  },
  {
   "id": "velvet-heels",
@@ -631,42 +465,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1000,
   "inspired": "Good Girl – Carolina Herrera",
+  "originalEn": "Good Girl – Carolina Herrera",
+  "originalAr": "جود جيرل كارولينا هيريرا",
+  "displayEn": "VELVET HEELS",
+  "displayAr": "فيلفيت هيلز",
   "notes": {
    "top": "Almond",
    "heart": "Jasmine Sambac, Tuberose",
    "base": "Tonka Bean, Cocoa"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Almond Fragrance",
-   "Amber Floral",
-   "Carolina Herrera",
-   "Cocoa Fragrance",
-   "Evening Perfume",
-   "Good Girl",
-   "Good Girl Inspired",
-   "Jasmine",
-   "Luxury Perfume",
-   "Sweet Perfume",
-   "Tonka Bean",
-   "Tuberose",
-   "Velvet Heels",
-   "Women's Perfume",
-   "عطر جود جيرل",
-   "عطر كارولينا هيريرا",
-   "عطور أنثوية",
-   "عطور التونكا",
-   "عطور الكاكاو",
-   "عطور اللوز",
-   "عطور الياسمين",
-   "عطور حلوة",
-   "عطور زهرية",
-   "عطور عبق",
-   "عطور فاخرة",
-   "عطور مسائية",
-   "عطور مسك الروم",
-   "عطور نسائية"
-  ]
+  }
  },
  {
   "id": "black-espresso",
@@ -678,41 +485,15 @@ const PRODUCTS = [
   "p50": 675,
   "p100": 1000,
   "inspired": "Black Opium – Yves Saint Laurent",
+  "originalEn": "Black Opium – Yves Saint Laurent",
+  "originalAr": "بلاك أوبيوم إيف سان لوران",
+  "displayEn": "BLACK ESPRESSO",
+  "displayAr": "بلاك إسبريسو",
   "notes": {
    "top": "Pear, Pink Pepper, Orange Blossom",
    "heart": "Coffee, Jasmine, Bitter Almond, Licorice",
    "base": "Vanilla, Patchouli, Cedarwood, Cashmere Wood"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Black Opium",
-   "Coffee Fragrance",
-   "Evening Perfume",
-   "Gourmand Perfume",
-   "Jasmine",
-   "Luxury Perfume",
-   "Midnight Addiction",
-   "Pear",
-   "Pink Pepper",
-   "Sweet Perfume",
-   "Vanilla Fragrance",
-   "Warm Spicy",
-   "Women's Perfume",
-   "YSL Inspired",
-   "Yves Saint Laurent",
-   "عطر إيف سان لوران",
-   "عطر بلاك أوبيوم",
-   "عطور الفانيليا",
-   "عطور القهوة",
-   "عطور الياسمين",
-   "عطور حلوة",
-   "عطور دافئة",
-   "عطور شتوية",
-   "عطور عبق",
-   "عطور فاخرة",
-   "عطور مسائية",
-   "عطور نسائية"
-  ]
+  }
  },
  {
   "id": "tobacco-noir",
@@ -724,44 +505,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1000,
   "inspired": "Tobacco Vanille – Tom Ford",
+  "originalEn": "Tobacco Vanille – Tom Ford",
+  "originalAr": "توباكو فانيليا توم فورد",
+  "displayEn": "TOBACCO NOIR",
+  "displayAr": "توباكو نوار",
   "notes": {
    "top": "Tobacco Leaf, Spicy Notes",
    "heart": "Vanilla, Cacao, Tonka Bean, Tobacco Blossom",
    "base": "Dried Fruits, Woody Notes"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Cacao",
-   "Dried Fruits",
-   "Evening Fragrance",
-   "Gourmand Fragrance",
-   "Luxury Fragrance",
-   "Oriental Perfume",
-   "Sweet Fragrance",
-   "Tobacco",
-   "Tobacco Blossom",
-   "Tobacco Royale",
-   "Tobacco Vanille",
-   "Tom Ford",
-   "Tonka Bean",
-   "Unisex Perfume",
-   "Vanilla",
-   "Warm Spicy",
-   "Winter Perfume",
-   "Woody Notes",
-   "توباكو فانيليا",
-   "عطر توم فورد",
-   "عطور التبغ",
-   "عطور الفانيليا",
-   "عطور الكاكاو",
-   "عطور دافئة",
-   "عطور سكرية",
-   "عطور شتوية",
-   "عطور شرقية",
-   "عطور عبق",
-   "عطور فاخرة",
-   "عطور للجنسين"
-  ]
+  }
  },
  {
   "id": "naxora",
@@ -773,61 +525,15 @@ const PRODUCTS = [
   "p50": 700,
   "p100": 1250,
   "inspired": "Naxos – Xerjoff",
+  "originalEn": "Naxos – Xerjoff",
+  "originalAr": "ناكسوس زيرجوف",
+  "displayEn": "NAXORA",
+  "displayAr": "ناكسورا",
   "notes": {
    "top": "Bergamot, Lemon, Lavender",
    "heart": "Honey, Cinnamon, Jasmine Sambac, Cashmeran",
    "base": "Tobacco, Vanilla, Tonka Bean"
-  },
-  "tags": [
-   "Aromatic",
-   "Autumn",
-   "Bergamot",
-   "Cashmeran",
-   "Cinnamon",
-   "Evening",
-   "Extrait de Parfum",
-   "Honey",
-   "Jasmine",
-   "Lavender",
-   "Lemon",
-   "Luxury",
-   "Men",
-   "Naxos",
-   "Niche",
-   "Sweet",
-   "Tobacco",
-   "Tonka Bean",
-   "Unisex",
-   "Vanilla",
-   "Warm Spicy",
-   "Winter",
-   "Women",
-   "Xerjoff",
-   "أروماتيك",
-   "برغموت",
-   "تبغ",
-   "توابل دافئة",
-   "حبوب التونكا",
-   "حريمي",
-   "حلو",
-   "خريفي",
-   "رجالي",
-   "زيرجوف",
-   "سيرجوف",
-   "شتوي",
-   "عسل",
-   "عطور فاخرة",
-   "عطور نيش",
-   "فانيليا",
-   "قرفة",
-   "كاشميران",
-   "لافندر",
-   "للجنسين",
-   "ليمون",
-   "مسائي",
-   "ناكسوس",
-   "ياسمين"
-  ]
+  }
  },
  {
   "id": "dark-noir-1",
@@ -839,50 +545,15 @@ const PRODUCTS = [
   "p50": 700,
   "p100": 1250,
   "inspired": "Ombré Leather – Tom Ford",
+  "originalEn": "Ombré Leather – Tom Ford",
+  "originalAr": "أومبري ليذر توم فورد",
+  "displayEn": "DARK NOIR",
+  "displayAr": "دارك نوار",
   "notes": {
    "top": "Cardamom",
    "heart": "Leather, Jasmine Sambac",
    "base": "Amber, Patchouli, Moss"
-  },
-  "tags": [
-   "Amber",
-   "Autumn",
-   "Black Leather",
-   "Cardamom",
-   "Evening",
-   "Extrait de Parfum",
-   "Jasmine Sambac",
-   "Leather",
-   "Luxury",
-   "Moss",
-   "Ombre Leather",
-   "Patchouli",
-   "Spicy",
-   "Tom Ford",
-   "Unisex",
-   "Winter",
-   "Woody",
-   "أومبري ليذر",
-   "باتشولي",
-   "توم فورد",
-   "جلد أسود",
-   "جلدي",
-   "حبهان",
-   "حريمي",
-   "خريفي",
-   "خشبي",
-   "رجالي",
-   "شتوي",
-   "طحلب",
-   "عطور فاخرة",
-   "عنبر",
-   "عنبري",
-   "للجنسين",
-   "متبل",
-   "مسائي",
-   "هيل",
-   "ياسمين"
-  ]
+  }
  },
  {
   "id": "golden-touch",
@@ -894,30 +565,15 @@ const PRODUCTS = [
   "p50": 700,
   "p100": 1200,
   "inspired": "Rosendo Mateu Nº 5 – Rosendo Mateu",
+  "originalEn": "Rosendo Mateu Nº 5 – Rosendo Mateu",
+  "originalAr": "روزيندو ماتيو رقم 5",
+  "displayEn": "GOLDEN TOUCH",
+  "displayAr": "جولدن تاتش",
   "notes": {
    "top": "Exotic Floral Notes, Spices, Saffron",
    "heart": "Carnation, Lily of the Valley",
    "base": "Amber, Vanilla, Musk, Tonka Beans, Strawberry"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Amber Fragrance",
-   "Carnation",
-   "Floral Amber",
-   "Floral Perfume",
-   "Lily of the Valley",
-   "Luxury Perfume",
-   "Musk Fragrance",
-   "Niche Fragrance",
-   "Rosendo Mateu Inspired",
-   "Rosendo Mateu No 5",
-   "Saffron",
-   "Sensual Musk",
-   "Tonka Beans",
-   "Unisex Perfume",
-   "Vanilla Fragrance",
-   "عطر روزيندو ماتيو 5، عطور للجنسين، عطور عنبرية، عطور الفانيليا، عطور زهرية، عطور المسك، عطور الزعفران، عطور التونكا، عطور القرنفل، عطور زنبق الوادي، عطور شرقية، عطور نيش، عطور فاخرة، عطور ABAQ"
-  ]
+  }
  },
  {
   "id": "blue-current",
@@ -929,22 +585,24 @@ const PRODUCTS = [
   "p50": 675,
   "p100": 1125,
   "inspired": "40 Knots – Xerjoff",
+  "originalEn": "40 Knots – Xerjoff",
+  "originalAr": "فورتي نوتس زيرجوف",
+  "displayEn": "BLUE CURRENT",
+  "displayAr": "بلو كارنت",
   "notes": {},
-  "tags": [
-   "40 Knots",
-   "ABAQ Fragrances",
-   "Aquatic Perfume",
-   "Cedarwood",
-   "Fresh Perfume",
-   "Green Notes",
-   "Luxury Perfume",
-   "Marine Fragrance",
-   "Niche Fragrance",
-   "Sea Salt",
-   "Unisex Perfume",
-   "Woody Fragrance",
-   "Xerjoff Inspired",
-   "عطر فورتي نوتس، عطر زيرجوف، عطور بحرية، عطور مائية، عطور خشبية، عطور منعشة، عطور الملح البحري، عطور الأرز، عطور خضراء، عطور للجنسين، عطور نيش، عطور فاخرة، عطور ABAQ"
+  "notesList": [
+   [
+    "Marine Notes",
+    "Sea Salt, Sea Water"
+   ],
+   [
+    "Green & Woody Notes",
+    "Green Notes, Cedarwood"
+   ],
+   [
+    "Character",
+    "Fresh, Salty, Woody"
+   ]
   ]
  },
  {
@@ -957,29 +615,15 @@ const PRODUCTS = [
   "p50": 625,
   "p100": 1050,
   "inspired": "Althaïr – Parfums de Marly",
+  "originalEn": "Althaïr – Parfums de Marly",
+  "originalAr": "ألتير بارفان دي مارلي",
+  "displayEn": "SWEET THEORY",
+  "displayAr": "سويت ثيوري",
   "notes": {
    "top": "Bergamot, Mandarin, Elemi",
    "heart": "Orange Blossom, Cinnamon, Cardamom",
    "base": "Bourbon Vanilla, Guaiac Wood, Praline"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Althair",
-   "Althair Inspired",
-   "Bourbon Vanilla",
-   "Cardamom",
-   "Cinnamon",
-   "Gourmand Fragrance",
-   "Luxury Perfume",
-   "Men's Perfume",
-   "Orange Blossom",
-   "Parfums de Marly",
-   "Praline Fragrance",
-   "Sweet Spicy",
-   "Vanilla Fragrance",
-   "Winter Perfume",
-   "عطر الثائر، عطر الثاير، عطر ألتير، عطر دي مارلي، عطور رجالية، عطور الفانيليا، عطور حلوة، عطور سويت، عطور البرالين، عطور القرفة، عطور الحبهان، عطور زهر البرتقال، عطور دافئة، عطور شتوية، عطور فاخرة، عطور ABAQ"
-  ]
+  }
  },
  {
   "id": "origin",
@@ -991,30 +635,15 @@ const PRODUCTS = [
   "p50": 800,
   "p100": 1400,
   "inspired": "Purpose 50 – Amouage",
+  "originalEn": "Purpose 50 – Amouage",
+  "originalAr": "بوربوز 50 أمواج",
+  "displayEn": "ORIGIN",
+  "displayAr": "أوريجين",
   "notes": {
    "top": "Bergamot, Pink Pepper, Frankincense, Pimento Berry",
    "heart": "Rose, Sand Vetiver, Sandalwood, Papyrus",
    "base": "Saffron, Suede, Mystikal, Akigalawood, Vanilla"
-  },
-  "tags": [
-   "50% Perfume Concentration",
-   "ABAQ Fragrances",
-   "Amouage Inspired",
-   "Amouage Purpose 50",
-   "Exceptional Extrait",
-   "Frankincense",
-   "Luxury Perfume",
-   "Niche Fragrance",
-   "Purpose 50",
-   "Saffron",
-   "Sandalwood",
-   "Smoky Fragrance",
-   "Suede",
-   "Unisex Perfume",
-   "Vanilla Fragrance",
-   "Woody Spicy",
-   "عطر بوربوز 50، عطر أمواج، عطور للجنسين، عطور إكستريت، تركيز عطري 50%، عطور خشبية، عطور دخانية، عطور اللبان، عطور خشب الصندل، عطور الفانيليا، عطور الزعفران، عطور الجلد، عطور نيش، عطور فاخرة، عطور ABAQ"
-  ]
+  }
  },
  {
   "id": "mindset",
@@ -1026,63 +655,35 @@ const PRODUCTS = [
   "p50": 825,
   "p100": 1500,
   "inspired": "Decision – Amouage",
+  "originalEn": "Decision – Amouage",
+  "originalAr": "ديسيجن أمواج",
+  "displayEn": "MINDSET",
+  "displayAr": "مايندست",
   "notes": {
    "top": "Bergamot, Pink Pepper, Cardamom",
    "heart": "Frankincense, Myrrh, Juniper Berries",
    "base": "Atlas Cedarwood, Patchouli, Vanilla"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Amber Fragrance",
-   "Amouage Decision",
-   "Amouage Inspired",
-   "Cardamom",
-   "Cedarwood",
-   "Decision",
-   "Frankincense",
-   "Juniper Berries",
-   "Luxury Perfume",
-   "Myrrh",
-   "Niche Perfume",
-   "Pink Pepper",
-   "Unisex Perfume",
-   "Vanilla Fragrance",
-   "Woody Aromatic",
-   "عطر ديسيجن، عطر أمواج، عطور للجنسين، عطور نيش، عطور فاخرة، عطور خشبية، عطور عنبرية، عطور اللبان، عطور المر، عطور الحبهان، عطور الفلفل الوردي، عطور الفانيليا، عطور الأرز، عطور ABAQ"
-  ]
+  }
  },
  {
   "id": "dark-noir",
-  "name": "DARK NOIR",
+  "name": "Nice",
   "cat": "men",
   "best": false,
   "bestOrder": 999,
   "img": "1000088334.png",
-  "p50": 1000,
-  "p100": 600,
+  "p50": 600,
+  "p100": 1000,
   "inspired": "Ombre Nomade – Louis Vuitton",
+  "originalEn": "Ombre Nomade – Louis Vuitton",
+  "originalAr": "أومبري نوماد لويس فيتون",
+  "displayEn": "Nice",
+  "displayAr": "نايس",
   "notes": {
    "top": "Raspberry",
    "heart": "Incense",
    "base": "Oud Wood, Benzoin"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Benzoin",
-   "Incense Fragrance",
-   "Leather Fragrance",
-   "Louis Vuitton Inspired",
-   "Luxury Perfume",
-   "Men's Perfume",
-   "Niche Fragrance",
-   "Ombre Nomade",
-   "Oriental Woody",
-   "Oud Fragrance",
-   "Raspberry Fragrance",
-   "Smoky Fragrance",
-   "Unisex Perfume",
-   "عطر أومبري نوماد، عطر لويس فويتون، عطور رجالية، عطور للجنسين، عطور العود، عطور التوت، عطور البخور، عطور البنزويين، عطور دخانية، عطور جلدية، عطور شرقية، عطور خشبية، عطور نيش، عطور فاخرة، عطور ABAQ"
-  ]
+  }
  },
  {
   "id": "dark-bloom",
@@ -1094,30 +695,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1050,
   "inspired": "Black Orchid – Tom Ford",
+  "originalEn": "Black Orchid – Tom Ford",
+  "originalAr": "بلاك أوركيد توم فورد",
+  "displayEn": "DARK BLOOM",
+  "displayAr": "دارك بلوم",
   "notes": {
    "top": "Black Truffle, Ylang Ylang, Bergamot",
    "heart": "Black Orchid, Black Plum, Rum Absolute",
    "base": "Patchouli, Vanilla"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Black Orchid",
-   "Black Plum",
-   "Black Truffle",
-   "Dark Floral",
-   "Evening Perfume",
-   "Luxury Perfume",
-   "Niche Fragrance",
-   "Oriental Fragrance",
-   "Patchouli",
-   "Rum Fragrance",
-   "Tom Ford Black Orchid",
-   "Tom Ford Inspired",
-   "Unisex Perfume",
-   "Vanilla Fragrance",
-   "Ylang Ylang",
-   "عطر بلاك أوركيد، عطر توم فورد، عطور للجنسين، عطور فاخرة، عطور شرقية، عطور زهرية، عطور داكنة، عطور الأوركيد، عطور البرقوق، عطور الفانيليا، عطور الباتشولي، عطور مسائية، عطور نيش، عطور ABAQ"
-  ]
+  }
  },
  {
   "id": "one-thousand",
@@ -1129,27 +715,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 900,
   "inspired": "Alf Lail O Lail – Ajmal",
+  "originalEn": "Alf Lail O Lail – Ajmal",
+  "originalAr": "ألف ليل وليل أجمل",
+  "displayEn": "ONE THOUSAND",
+  "displayAr": "وان ثاوزند",
   "notes": {
    "top": "Amber",
    "heart": "Rose, Saffron",
    "base": "Musk"
-  },
-  "tags": [
-   "1001 Nights",
-   "ABAQ Fragrances",
-   "Ajmal Inspired",
-   "Alf Lail O Lail",
-   "Amber Fragrance",
-   "Arabian Fragrance",
-   "Luxury Perfume",
-   "Musk Fragrance",
-   "Oriental Perfume",
-   "Rose Fragrance",
-   "Saffron Fragrance",
-   "Unisex Perfume",
-   "Warm Spicy",
-   "عطر ألف ليلة وليلة، عطر أجمل، عطور شرقية، عطور عربية، عطور العنبر، عطور الورد، عطور الزعفران، عطور المسك، عطور للجنسين، عطور فاخرة، عطور دافئة، عطور شرقية فاخرة، عطور ABAQ"
-  ]
+  }
  },
  {
   "id": "wanted-noir",
@@ -1161,39 +735,15 @@ const PRODUCTS = [
   "p50": 625,
   "p100": 1050,
   "inspired": "The Most Wanted Eau de Parfum Intense – Azzaro",
+  "originalEn": "The Most Wanted Eau de Parfum Intense – Azzaro",
+  "originalAr": "ذا موست وانتد أو دو بارفان إنتنس أزارو",
+  "displayEn": "WANTED NOIR",
+  "displayAr": "وانتد نوار",
   "notes": {
    "top": "Green Cardamom",
    "heart": "Toffee Accord",
    "base": "Amber Woods"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Amber Woods",
-   "Azzaro EDP Intense",
-   "Azzaro Inspired",
-   "Caramel Fragrance",
-   "Evening Perfume",
-   "Extrait de Parfum",
-   "Men's Perfume",
-   "Sweet Fragrance",
-   "The Most Wanted",
-   "Toffee Fragrance",
-   "Warm Spicy",
-   "Winter Perfume",
-   "عطر أزارو الأسود",
-   "عطر ذا موست وانتد",
-   "عطور التوفي",
-   "عطور العنبر",
-   "عطور الكراميل",
-   "عطور حلوة",
-   "عطور خشبية",
-   "عطور دافئة",
-   "عطور رجالية",
-   "عطور شتوية",
-   "عطور عبق",
-   "عطور فاخرة",
-   "عطور مسائية"
-  ]
+  }
  },
  {
   "id": "amber-desire",
@@ -1205,17 +755,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1050,
   "inspired": "The Most Wanted Parfum – Azzaro",
+  "originalEn": "The Most Wanted Parfum – Azzaro",
+  "originalAr": "ذا موست وانتد بارفان أزارو",
+  "displayEn": "AMBER DESIRE",
+  "displayAr": "أمبر ديزاير",
   "notes": {
    "top": "Red Ginger",
    "heart": "Incandescent Woods",
    "base": "Bourbon Vanilla"
-  },
-  "tags": [
-   "creating a bold and captivating first impression. A powerful heart of fiery woods adds richness and depth",
-   "Inspired by The Most Wanted Parfum – Azzaro\n\nA warm and intensely seductive fragrance that opens with the vibrant spice of red ginger",
-   "masculine signature.\n\nNotes\n\n- Top Notes: Red Ginger.\n- Heart Notes: Incandescent Woods.\n- Base Notes: Bourbon Vanilla.",
-   "while a smooth base of Bourbon vanilla brings an irresistible sweetness and a refined"
-  ]
+  }
  },
  {
   "id": "citrus-edge",
@@ -1227,41 +775,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 975,
   "inspired": "Tygar – Bvlgari",
+  "originalEn": "Tygar – Bvlgari",
+  "originalAr": "تايجر بولغاري",
+  "displayEn": "CITRUS EDGE",
+  "displayAr": "سيترس إيدج",
   "notes": {
    "top": "Grapefruit",
    "heart": "Indian Ginger",
    "base": "Ambroxan"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Ambroxan",
-   "Bvlgari Inspired",
-   "Bvlgari Tygar",
-   "Citrus Fragrance",
-   "Everyday Perfume",
-   "Extrait de Parfum",
-   "Fresh Fragrance",
-   "Grapefruit Fragrance",
-   "Luxury Perfume",
-   "Men's Perfume",
-   "Niche Fragrance",
-   "Summer Perfume",
-   "Tygar",
-   "Woody Fragrance",
-   "عطر بولغاري",
-   "عطر تايجر",
-   "عطور الجريب فروت",
-   "عطور الحمضيات",
-   "عطور خشبية",
-   "عطور رجالية",
-   "عطور شبابية",
-   "عطور صيفية",
-   "عطور عبق",
-   "عطور فاخرة",
-   "عطور منعشة",
-   "عطور نيش",
-   "عطور يومية"
-  ]
+  }
  },
  {
   "id": "royal-club",
@@ -1273,41 +795,15 @@ const PRODUCTS = [
   "p50": 500,
   "p100": 900,
   "inspired": "Layton – Parfums de Marly",
+  "originalEn": "Layton – Parfums de Marly",
+  "originalAr": "لايتون بارفان دي مارلي",
+  "displayEn": "ROYAL CLUB",
+  "displayAr": "رويال كلوب",
   "notes": {
    "top": "Apple, Bergamot, Cardamom",
    "heart": "Lavender, Violet, Geranium",
    "base": "Patchouli, Vanilla, Guaiac Wood, Praline"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Apple Fragrance",
-   "Evening Perfume",
-   "Extrait de Parfum",
-   "Layton",
-   "Layton Inspired",
-   "Luxury Perfume",
-   "Men's Perfume",
-   "Niche Fragrance",
-   "Parfums de Marly",
-   "Sweet Fragrance",
-   "Vanilla Fragrance",
-   "Warm Spicy",
-   "Winter Perfume",
-   "Woody Fragrance",
-   "عطر لايتون",
-   "عطر مارلي",
-   "عطور التفاح",
-   "عطور الفانيليا",
-   "عطور حلوة",
-   "عطور خشبية",
-   "عطور دافئة",
-   "عطور رجالية",
-   "عطور شتوية",
-   "عطور عبق",
-   "عطور فاخرة",
-   "عطور مسائية",
-   "عطور نيش"
-  ]
+  }
  },
  {
   "id": "blue-oud",
@@ -1319,43 +815,15 @@ const PRODUCTS = [
   "p50": 725,
   "p100": 1300,
   "inspired": "Interlude Man – Amouage",
+  "originalEn": "Interlude Man – Amouage",
+  "originalAr": "إنترلود مان أمواج",
+  "displayEn": "BLUE OUD",
+  "displayAr": "بلو عود",
   "notes": {
    "top": "Bergamot, Oregano, Pimento Berry",
    "heart": "Amber, Frankincense, Cistus, Opoponax",
    "base": "Leather, Agarwood Smoke, Patchouli, Sandalwood"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Amber Fragrance",
-   "Amouage Inspired",
-   "Amouage Interlude",
-   "Evening Perfume",
-   "Extrait de Parfum",
-   "Incense Fragrance",
-   "Interlude Man",
-   "Leather Fragrance",
-   "Men's Perfume",
-   "Niche Fragrance",
-   "Oriental Fragrance",
-   "Oud Fragrance",
-   "Smoky Fragrance",
-   "Winter Perfume",
-   "Woody Spicy",
-   "عطر أمواج",
-   "عطر إنترلود مان",
-   "عطور البخور",
-   "عطور العنبر",
-   "عطور العود",
-   "عطور جلدية",
-   "عطور خشبية",
-   "عطور رجالية",
-   "عطور شتوية",
-   "عطور شرقية",
-   "عطور عبق",
-   "عطور فاخرة",
-   "عطور مسائية",
-   "عطور نيش"
-  ]
+  }
  },
  {
   "id": "gentleman",
@@ -1367,37 +835,15 @@ const PRODUCTS = [
   "p50": 625,
   "p100": 1075,
   "inspired": "Boss Bottled – Hugo Boss",
+  "originalEn": "Boss Bottled – Hugo Boss",
+  "originalAr": "بوس بوتلد هوجو بوس",
+  "displayEn": "GENTLEMAN",
+  "displayAr": "جنتلمان",
   "notes": {
    "top": "Apple, Citrus Fruits",
    "heart": "Cinnamon, Cloves, Geranium",
    "base": "Sandalwood, Cedarwood, Vetiver, Vanilla"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Apple Fragrance",
-   "Boss Bottled",
-   "Cinnamon Fragrance",
-   "Classic Fragrance",
-   "Everyday Perfume",
-   "Extrait de Parfum",
-   "Hugo Boss",
-   "Hugo Boss Inspired",
-   "Men's Perfume",
-   "Office Fragrance",
-   "Woody Spicy",
-   "عطر بوس بوتلد",
-   "عطر هوجو بوس",
-   "عطور التفاح",
-   "عطور الجامعة",
-   "عطور العمل",
-   "عطور القرفة",
-   "عطور خشبية",
-   "عطور رجالية",
-   "عطور عبق",
-   "عطور فاخرة",
-   "عطور كلاسيكية",
-   "عطور يومية"
-  ]
+  }
  },
  {
   "id": "signature",
@@ -1409,23 +855,15 @@ const PRODUCTS = [
   "p50": 625,
   "p100": 1050,
   "inspired": "Montblanc Legend – Montblanc",
+  "originalEn": "Montblanc Legend – Montblanc",
+  "originalAr": "مون بلان ليجند مون بلان",
+  "displayEn": "SIGNATURE",
+  "displayAr": "سيجنتشر",
   "notes": {
    "top": "Lavender, Citrus, Bergamot",
    "heart": "White Cedar, Rose, Fresh Jasmine",
    "base": "Evernyl (Oak Accord), Sandalwood, Tonka Beans"
-  },
-  "tags": [
-   "ABAQ Fragrances",
-   "Everyday Perfume",
-   "Fresh Fougere",
-   "Luxury Perfume",
-   "Men's Perfume",
-   "Montblanc Inspired",
-   "Montblanc Legend",
-   "Office Fragrance",
-   "Woody Fragrance",
-   "عطر مون بلان ليجند، عطر رجالي، عطور رجالية، عطور يومية، عطور الجامعة، عطور العمل، عطور منعشة، عطور خشبية، عطور فاخرة، عطر ثابت، عطور ABAQ"
-  ]
+  }
  },
  {
   "id": "dark-mode",
@@ -1437,22 +875,15 @@ const PRODUCTS = [
   "p50": 575,
   "p100": 1075,
   "inspired": "Sauvage Elixir – Dior",
+  "originalEn": "Sauvage Elixir – Dior",
+  "originalAr": "سوفاج إليكسير ديور",
+  "displayEn": "DARK MODE",
+  "displayAr": "دارك مود",
   "notes": {
    "top": "Grapefruit, Cinnamon, Nutmeg, Cardamom",
    "heart": "Lavender",
    "base": "Licorice, Amber, Sandalwood, Patchouli, Haitian Vetiver"
-  },
-  "tags": [
-   "Amber Fragrance",
-   "Dior Inspired",
-   "Evening Fragrance",
-   "Long Lasting Perfume",
-   "Luxury Perfume",
-   "Men's Perfume",
-   "Sauvage Elixir",
-   "Woody Spicy",
-   "عطر سوفاج إليكسير، عطر رجالي، عطور رجالية فاخرة، عطر ديور، عطور شرقية، عطور خشبية، عطور حارة، عطر ثابت، عطر طويل الثبات، عطور مسائية، عطور فخمة، عطور ABAQ"
-  ]
+  }
  },
  {
   "id": "open-air",
@@ -1464,14 +895,15 @@ const PRODUCTS = [
   "p50": 575,
   "p100": 1000,
   "inspired": "Sauvage – Dior",
+  "originalEn": "Sauvage – Dior",
+  "originalAr": "سوفاج ديور",
+  "displayEn": "OPEN AIR",
+  "displayAr": "أوبن إير",
   "notes": {
    "top": "Calabrian Bergamot, Sichuan Pepper",
    "heart": "Ambroxan, Elemi",
    "base": "Ambery Woods, Marine Woods"
-  },
-  "tags": [
-   "suavage"
-  ]
+  }
  },
  {
   "id": "volt-mode",
@@ -1483,14 +915,15 @@ const PRODUCTS = [
   "p50": 625,
   "p100": 1050,
   "inspired": "Invictus Victory Elixir – Rabanne",
+  "originalEn": "Invictus Victory Elixir – Rabanne",
+  "originalAr": "إنفيكتوس فيكتوري إليكسير رابان",
+  "displayEn": "VOLT MODE",
+  "displayAr": "فولت مود",
   "notes": {
    "top": "Tonka Bean",
    "heart": "Incense",
    "base": "Opulent Woods"
-  },
-  "tags": [
-   "invctus vectory elixir"
-  ]
+  }
  },
  {
   "id": "olympus",
@@ -1502,14 +935,15 @@ const PRODUCTS = [
   "p50": 625,
   "p100": 1050,
   "inspired": "Eros – Versace",
+  "originalEn": "Eros – Versace",
+  "originalAr": "إيروس فيرساتشي",
+  "displayEn": "OLYMPUS",
+  "displayAr": "أوليمبوس",
   "notes": {
    "top": "Italian Lemon, Mandarin, Mint, Candied Apple",
    "heart": "Geranium, Clary Sage, AmberMax",
    "base": "Cedarwood, Vetiver, Patchouli, Sandalwood, Vanilla"
-  },
-  "tags": [
-   "eros"
-  ]
+  }
  },
  {
   "id": "untitled-nov-27-16-00",
@@ -1521,14 +955,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1075,
   "inspired": "Ultra Male – Jean Paul Gaultier",
+  "originalEn": "Ultra Male – Jean Paul Gaultier",
+  "originalAr": "ألترا ميل جان بول جوتييه",
+  "displayEn": "MIDNIGHT",
+  "displayAr": "ميدنايت",
   "notes": {
    "top": "Pear, Lavender, Mint, Bergamot, Lemon",
    "heart": "Cinnamon, Clary Sage, Caraway",
    "base": "Black Vanilla, Amber, Patchouli, Cedarwood"
-  },
-  "tags": [
-   "ultra male"
-  ]
+  }
  },
  {
   "id": "argent-spice",
@@ -1540,14 +975,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1050,
   "inspired": "Silver Scent – Jacques Bogart",
+  "originalEn": "Silver Scent – Jacques Bogart",
+  "originalAr": "سيلفر سينت جاك بوغار",
+  "displayEn": "ARGENT SPICE",
+  "displayAr": "أرجنت سبايس",
   "notes": {
    "top": "Orange Blossom, Lemon",
    "heart": "Lavender, Cardamom, Nutmeg, Rosemary, Coriander, Geranium",
    "base": "Litchi, Tonka Bean, Teak Wood, Vetiver"
-  },
-  "tags": [
-   "silver scent"
-  ]
+  }
  },
  {
   "id": "pelagio",
@@ -1559,14 +995,15 @@ const PRODUCTS = [
   "p50": 575,
   "p100": 900,
   "inspired": "Acqua di Giò – Giorgio Armani",
+  "originalEn": "Acqua di Giò – Giorgio Armani",
+  "originalAr": "أكوا دي جيو جورجيو أرماني",
+  "displayEn": "PELAGIO",
+  "displayAr": "بيلاجيو",
   "notes": {
    "top": "Marine Notes, Bergamot",
    "heart": "Jasmine, Rosemary, Cedarwood",
    "base": "White Musk, Patchouli"
-  },
-  "tags": [
-   "aqua di gio"
-  ]
+  }
  },
  {
   "id": "obsidian",
@@ -1578,14 +1015,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 900,
   "inspired": "Acqua di Giò Profumo – Giorgio Armani",
+  "originalEn": "Acqua di Giò Profumo – Giorgio Armani",
+  "originalAr": "أكوا دي جيو بروفومو جورجيو أرماني",
+  "displayEn": "OBSIDIAN",
+  "displayAr": "أوبسيديان",
   "notes": {
    "top": "Marine Notes, Bergamot",
    "heart": "Rosemary, Sage, Geranium",
    "base": "Incense, Patchouli"
-  },
-  "tags": [
-   "Acqua di Giò"
-  ]
+  }
  },
  {
   "id": "maninka",
@@ -1597,16 +1035,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 900,
   "inspired": "BOSS The Scent – Hugo Boss",
+  "originalEn": "BOSS The Scent – Hugo Boss",
+  "originalAr": "بوس ذا سينت هوجو بوس",
+  "displayEn": "MANINKA",
+  "displayAr": "مانينكا",
   "notes": {
    "top": "Ginger",
    "heart": "Maninka Fruit, Lavender",
    "base": "Leather Accord"
-  },
-  "tags": [
-   "BOSS The Scent",
-   "hugo boss the scent",
-   "بوس ذا سينت"
-  ]
+  }
  },
  {
   "id": "davana-gold",
@@ -1618,16 +1055,15 @@ const PRODUCTS = [
   "p50": 625,
   "p100": 1075,
   "inspired": "1 Million Elixir – Rabanne",
+  "originalEn": "1 Million Elixir – Rabanne",
+  "originalAr": "وان مليون إليكسير رابان",
+  "displayEn": "MADRID",
+  "displayAr": "مدريد",
   "notes": {
    "top": "Apple, Davana",
    "heart": "Damask Rose, Osmanthus, Cedarwood",
    "base": "Vanilla Absolute, Tonka Bean, Patchouli"
-  },
-  "tags": [
-   "1 Million Elixir",
-   "one million elixir",
-   "ون مليون إليكسير"
-  ]
+  }
  },
  {
   "id": "noble-gold",
@@ -1639,16 +1075,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 1075,
   "inspired": "1 Million – Rabanne",
+  "originalEn": "1 Million – Rabanne",
+  "originalAr": "وان مليون رابان",
+  "displayEn": "NOBLE GOLD",
+  "displayAr": "نوبل جولد",
   "notes": {
    "top": "Blood Mandarin, Grapefruit, Mint",
    "heart": "Cinnamon, Rose, Spicy Notes",
    "base": "Leathery Amber, Patchouli, Woody Notes"
-  },
-  "tags": [
-   "1 Million",
-   "one million",
-   "ون مليون"
-  ]
+  }
  },
  {
   "id": "cataract",
@@ -1660,16 +1095,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1000,
   "inspired": "Stronger With You Absolutely – Emporio Armani",
+  "originalEn": "Stronger With You Absolutely – Emporio Armani",
+  "originalAr": "سترونجر ويذ يو أبسولوتلي إمبوريو أرماني",
+  "displayEn": "CATARACT",
+  "displayAr": "كاتاراكت",
   "notes": {
    "top": "Rum Accord",
    "heart": "Lavender",
    "base": "Vanilla, Cedarwood"
-  },
-  "tags": [
-   "Stronger With You Absolutely",
-   "stronger with you powerfully",
-   "سترونجر ويذ يو أبسولوتلي"
-  ]
+  }
  },
  {
   "id": "four-seasons",
@@ -1681,15 +1115,15 @@ const PRODUCTS = [
   "p50": 625,
   "p100": 1050,
   "inspired": "Stronger With You Intensely – Emporio Armani",
+  "originalEn": "Stronger With You Intensely – Emporio Armani",
+  "originalAr": "سترونجر ويذ يو إنتنسلي إمبوريو أرماني",
+  "displayEn": "FOUR SEASONS",
+  "displayAr": "فور سيزونز",
   "notes": {
    "top": "Pink Pepper, Violet Accord, Juniper",
    "heart": "Lavender, Sage, Iris, Cinnamon",
    "base": "Amber Woods, Vanilla, Sugared Chestnut, Suede"
-  },
-  "tags": [
-   "stronger with you intensely",
-   "سترونجر ويذ يو إنتنسلي"
-  ]
+  }
  },
  {
   "id": "verona",
@@ -1701,14 +1135,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1075,
   "inspired": "Stronger With You – Emporio Armani",
+  "originalEn": "Stronger With You – Emporio Armani",
+  "originalAr": "سترونجر ويذ يو إمبوريو أرماني",
+  "displayEn": "VERONA",
+  "displayAr": "فيرونا",
   "notes": {
    "top": "Candied Chestnut, Cardamom, Pink Pepper, Violet Leaves",
    "heart": "Lavender, Tender Sage",
    "base": "Vanilla"
-  },
-  "tags": [
-   "stronger with you"
-  ]
+  }
  },
  {
   "id": "la-gouna",
@@ -1720,14 +1155,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 900,
   "inspired": "Le Male Le Parfum – Jean Paul Gaultier",
+  "originalEn": "Le Male Le Parfum – Jean Paul Gaultier",
+  "originalAr": "لو مال لو بارفان جان بول جوتييه",
+  "displayEn": "LA GOUNA",
+  "displayAr": "الجونة",
   "notes": {
    "top": "Cardamom",
    "heart": "Lavender, Iris",
    "base": "Vanilla"
-  },
-  "tags": [
-   "le male le parfum"
-  ]
+  }
  },
  {
   "id": "capri-inspired-by-le-male-elixir-absolu",
@@ -1739,15 +1175,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1050,
   "inspired": "Le Male Elixir Absolu – Jean Paul Gaultier",
+  "originalEn": "Le Male Elixir Absolu – Jean Paul Gaultier",
+  "originalAr": "لو مال إليكسير أبسولو جان بول جوتييه",
+  "displayEn": "CAPRI",
+  "displayAr": "كابري",
   "notes": {
    "top": "Plum",
    "heart": "Lavender",
    "base": "Tonka Bean"
-  },
-  "tags": [
-   "Le Male Elixir Absolu",
-   "لومال إليكسير أبسولو"
-  ]
+  }
  },
  {
   "id": "monte-carlo",
@@ -1759,15 +1195,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1100,
   "inspired": "Le Male Elixir – Jean Paul Gaultier",
+  "originalEn": "Le Male Elixir – Jean Paul Gaultier",
+  "originalAr": "لو مال إليكسير جان بول جوتييه",
+  "displayEn": "MONTE CARLO",
+  "displayAr": "مونت كارلو",
   "notes": {
    "top": "Lavender, Mint",
    "heart": "Vanilla, Benzoin",
    "base": "Tonka Bean"
-  },
-  "tags": [
-   "le male elixir",
-   "لومال إليكسير"
-  ]
+  }
  },
  {
   "id": "victory-edge",
@@ -1779,14 +1215,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1050,
   "inspired": "Invictus – Paco Rabanne",
+  "originalEn": "Invictus – Paco Rabanne",
+  "originalAr": "إنفيكتوس باكو رابان",
+  "displayEn": "VICTORY EDGE",
+  "displayAr": "فيكتوري إيدج",
   "notes": {
    "top": "Grapefruit, Mandarin Orange, Marine Notes",
    "heart": "Bay Leaf, Jasmine",
    "base": "Guaiac Wood, Patchouli, Oakmoss, Ambergris"
-  },
-  "tags": [
-   "Inspired by Invictus – Paco Rabanne"
-  ]
+  }
  },
  {
   "id": "golden-legacy",
@@ -1798,14 +1235,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 900,
   "inspired": "The One – Dolce&Gabbana",
+  "originalEn": "The One – Dolce&Gabbana",
+  "originalAr": "ذا وان دولتشي آند غابانا",
+  "displayEn": "GOLDEN LEGACY",
+  "displayAr": "جولدن ليجاسي",
   "notes": {
    "top": "Grapefruit, Coriander, Basil",
    "heart": "Ginger, Cardamom, Orange Blossom",
    "base": "Tobacco, Amber, Cedarwood"
-  },
-  "tags": [
-   "The One – Dolce & Gabbana"
-  ]
+  }
  },
  {
   "id": "eden-elixir",
@@ -1817,14 +1255,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 900,
   "inspired": "Le Beau Paradise Garden – Jean Paul Gaultier",
+  "originalEn": "Le Beau Paradise Garden – Jean Paul Gaultier",
+  "originalAr": "لو بو بارادايس جاردن جان بول جوتييه",
+  "displayEn": "EDEN ELIXIR",
+  "displayAr": "إيدن إليكسير",
   "notes": {
    "top": "Coconut Water",
    "heart": "Green Fig",
    "base": "Sandalwood"
-  },
-  "tags": [
-   "Inspired by Le Beau Paradise Garden – Jean Paul Gaultier"
-  ]
+  }
  },
  {
   "id": "noir-desire",
@@ -1836,14 +1275,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1050,
   "inspired": "La Nuit de L’Homme – Yves Saint Laurent",
+  "originalEn": "La Nuit de L’Homme – Yves Saint Laurent",
+  "originalAr": "لا نوي دو لوم إيف سان لوران",
+  "displayEn": "NOIR DESIRE",
+  "displayAr": "نوار ديزاير",
   "notes": {
    "top": "Bergamot, Cardamom",
    "heart": "Lavender, Black Pepper, Cedarwood",
    "base": "Vetiver, Tonka Bean"
-  },
-  "tags": [
-   "La Nuit de L’Homme – Yves Saint Laurent."
-  ]
+  }
  },
  {
   "id": "amber-strike",
@@ -1855,14 +1295,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1050,
   "inspired": "Spicebomb Extreme – Viktor&Rolf",
+  "originalEn": "Spicebomb Extreme – Viktor&Rolf",
+  "originalAr": "سبايس بومب إكستريم فيكتور آند رولف",
+  "displayEn": "AMBER STRIKE",
+  "displayAr": "أمبر سترايك",
   "notes": {
    "top": "Lavender, Black Pepper",
    "heart": "Cinnamon, Cumin, Saffron",
    "base": "Tobacco, Bourbon, Vanilla, Woody Amber"
-  },
-  "tags": [
-   "Spicebomb Extreme"
-  ]
+  }
  },
  {
   "id": "midnight-iris",
@@ -1874,14 +1315,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 900,
   "inspired": "Dior Homme Intense",
+  "originalEn": "Dior Homme Intense",
+  "originalAr": "ديور هوم إنتنس",
+  "displayEn": "MIDNIGHT IRIS",
+  "displayAr": "ميدنايت آيريس",
   "notes": {
    "top": "Lavender",
    "heart": "Iris, Ambrette, Pear",
    "base": "Virginia Cedar, Vetiver"
-  },
-  "tags": [
-   "dior homme intense ديور هوم انتنس"
-  ]
+  }
  },
  {
   "id": "white-ace",
@@ -1893,14 +1335,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 900,
   "inspired": "Lacoste White",
+  "originalEn": "Lacoste White",
+  "originalAr": "لاكوست وايت",
+  "displayEn": "WHITE ACE",
+  "displayAr": "وايت إيس",
   "notes": {
    "top": "Grapefruit, Rosemary, Cardamom",
    "heart": "Tuberose, Ylang-Ylang",
    "base": "Cedarwood, Vetiver, Leather, Suede"
-  },
-  "tags": [
-   "lacoste white"
-  ]
+  }
  },
  {
   "id": "blue-force",
@@ -1912,15 +1355,15 @@ const PRODUCTS = [
   "p50": 675,
   "p100": 1100,
   "inspired": "Versace Dylan Blue.",
+  "originalEn": "Versace Dylan Blue",
+  "originalAr": "فيرساتشي ديلان بلو",
+  "displayEn": "BLUE FORCE",
+  "displayAr": "بلو فورس",
   "notes": {
    "top": "Calabrian Bergamot, Grapefruit, Fig Leaf, Water Notes",
    "heart": "Violet Leaf, Papyrus, Patchouli, Black Pepper, Ambroxan",
    "base": "Musk, Incense, Tonka Bean, Saffron"
-  },
-  "tags": [
-   "Versace Dylan Blue",
-   "Versace Dylan Blue  blue"
-  ]
+  }
  },
  {
   "id": "blue-majesty",
@@ -1932,14 +1375,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1000,
   "inspired": "Bleu de Chanel Eau de Parfum",
+  "originalEn": "Bleu de Chanel Eau de Parfum",
+  "originalAr": "بلو دي شانيل أو دو بارفان",
+  "displayEn": "BLUE MAJESTY",
+  "displayAr": "بلو ماجستي",
   "notes": {
    "top": "Grapefruit, Lemon, Mint, Pink Pepper",
    "heart": "Ginger, Nutmeg, Jasmine, Iso E Super",
    "base": "Sandalwood, Cedarwood, Incense, Amber, Patchouli, Labdanum, White Musk"
-  },
-  "tags": [
-   "blue de chanel BLUE MAJESTY"
-  ]
+  }
  },
  {
   "id": "blue-icon",
@@ -1951,54 +1395,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 900,
   "inspired": "Bleu de Chanel L’Exclusif",
+  "originalEn": "Bleu de Chanel L’Exclusif",
+  "originalAr": "بلو دي شانيل ليكسكلوسيف",
+  "displayEn": "BLUE ICON",
+  "displayAr": "بلو آيكون",
   "notes": {
    "top": "Citrus, Aromatic Notes",
    "heart": "Sandalwood, Cistus Labdanum",
    "base": "Amber, Woody Notes, Leather Accords"
-  },
-  "tags": [
-   "Amber",
-   "Aromatic",
-   "Autumn",
-   "Bleu de Chanel Exclusif",
-   "Bleu de Chanel L’Exclusif",
-   "blue de chanel  blue icon",
-   "Cedarwood",
-   "Chanel",
-   "Cistus",
-   "Elegant",
-   "Evening",
-   "Extrait de Parfum",
-   "Intense",
-   "Labdanum",
-   "Leather",
-   "Luxury",
-   "Men",
-   "Sandalwood",
-   "Warm",
-   "Winter",
-   "Woody",
-   "أروماتيك",
-   "أنيق",
-   "اللادن",
-   "بلو دي شانيل",
-   "بلو دي شانيل إكسكلوسيف",
-   "جلدي",
-   "خريفي",
-   "خشب الأرز",
-   "خشب الصندل",
-   "خشبي",
-   "دافئ",
-   "رجالي",
-   "شانيل",
-   "شتوي",
-   "عطور رجالية",
-   "عطور فاخرة",
-   "عنبري",
-   "لابدانوم",
-   "مسائي",
-   "مكثف"
-  ]
+  }
  },
  {
   "id": "black-rebel",
@@ -2010,53 +1415,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1050,
   "inspired": "Paco Rabanne Black XS L’Excès",
+  "originalEn": "Paco Rabanne Black XS L’Excès",
+  "originalAr": "باكو رابان بلاك إكس إس ليكسيس",
+  "displayEn": "BLACK REBEL",
+  "displayAr": "بلاك ريبل",
   "notes": {
    "top": "Amalfi Lemon, Lavender",
    "heart": "Cypriol, Sea Notes",
    "base": "Amber, Patchouli"
-  },
-  "tags": [
-   "Amber",
-   "Aromatic",
-   "Autumn",
-   "balck l'exes",
-   "Black XS L’Exces",
-   "Citrus",
-   "Cypriol",
-   "Evening",
-   "Extrait de Parfum",
-   "Lavender",
-   "Lemon",
-   "Luxury",
-   "Men",
-   "Nagarmotha",
-   "Paco Rabanne",
-   "Patchouli",
-   "Rabanne",
-   "Sea Notes",
-   "Winter",
-   "Woody",
-   "أروماتيك",
-   "باتشولي",
-   "باكو رابان",
-   "بلاك إكس إس ليكسيس",
-   "بلاك اكس اس",
-   "حمضي",
-   "خريفي",
-   "خشبي",
-   "رابان",
-   "رجالي",
-   "سيبريول",
-   "شتوي",
-   "عطور فاخرة",
-   "عنبر",
-   "عنبري",
-   "لافندر",
-   "ليمون",
-   "مسائي",
-   "ناغارموثا",
-   "نوتات بحرية"
-  ]
+  }
  },
  {
   "id": "avant",
@@ -2068,65 +1435,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1050,
   "inspired": "Creed Aventus",
+  "originalEn": "Creed Aventus",
+  "originalAr": "كريد أفينتوس",
+  "displayEn": "AVANT",
+  "displayAr": "أفانت",
   "notes": {
    "top": "Calabrian Bergamot, Sicilian Lemon, Blackcurrant Leaf",
    "heart": "Pineapple, Pink Pepper, Jasmine",
    "base": "Birch, Patchouli, Musk"
-  },
-  "tags": [
-   "All Seasons",
-   "Ambergris",
-   "Apple",
-   "Aventus",
-   "Bergamot",
-   "Birch",
-   "Blackcurrant",
-   "Citrus",
-   "Creed",
-   "Creed Aventus",
-   "Extrait de Parfum",
-   "Fresh",
-   "Fruity",
-   "Jasmine",
-   "Luxury",
-   "Men",
-   "Musk",
-   "Niche",
-   "Oakmoss",
-   "Patchouli",
-   "Pineapple",
-   "Smoky",
-   "Spring",
-   "Summer",
-   "Vanilla",
-   "Woody",
-   "أفينتوس",
-   "أناناس",
-   "افنتوس",
-   "باتشولي",
-   "برغموت",
-   "تفاح",
-   "جميع الفصول",
-   "حمضي",
-   "خشب البتولا",
-   "خشبي",
-   "دخاني",
-   "ربيعي",
-   "رجالي",
-   "صيفي",
-   "طحلب البلوط",
-   "عطور فاخرة",
-   "عطور نيش",
-   "عنبر رمادي",
-   "فانيليا",
-   "فواكه",
-   "كريد",
-   "كريد افينتوس",
-   "كشمش أسود",
-   "مسك",
-   "منعش",
-   "ياسمين"
-  ]
+  }
  },
  {
   "id": "ideal-intense",
@@ -2138,60 +1455,15 @@ const PRODUCTS = [
   "p50": 700,
   "p100": 1300,
   "inspired": "Guerlain L’Homme Idéal Extrême",
+  "originalEn": "Guerlain L’Homme Idéal Extrême",
+  "originalAr": "جيرلان لوم إيديال إكستريم",
+  "displayEn": "IDEAL INTENSE",
+  "displayAr": "إيديال إنتنس",
   "notes": {
    "top": "Almond, Bergamot, Pink Pepper",
    "heart": "Plum, Cinnamon, Heliotrope",
    "base": "Tobacco, Leather, Cedarwood, Patchouli"
-  },
-  "tags": [
-   "Almond",
-   "Amber",
-   "Autumn",
-   "Bergamot",
-   "Cedarwood",
-   "Cinnamon",
-   "Evening",
-   "Extrait de Parfum",
-   "Guerlain",
-   "Heliotrope",
-   "Idéal Extrême – Guerlain.\nالاسم التجاري المقترح: IDEAL INTENSE",
-   "L'Homme Idéal Extrême",
-   "Leather",
-   "Luxury",
-   "L’Homme Ideal Extreme",
-   "Men",
-   "Patchouli",
-   "Pink Pepper",
-   "Plum",
-   "Sweet",
-   "Tobacco",
-   "Warm Spicy",
-   "Winter",
-   "Woody",
-   "باتشولي",
-   "برغموت",
-   "برقوق",
-   "تبغ",
-   "توابل دافئة",
-   "جلد",
-   "جيرلان",
-   "حلو",
-   "خريفي",
-   "خشب الأرز",
-   "خشبي",
-   "رجالي",
-   "شتوي",
-   "عطور فاخرة",
-   "عنبري",
-   "غيرلان",
-   "فلفل وردي",
-   "قرفة",
-   "لوز",
-   "لوم إيديال إكستريم",
-   "لوم ايديال اكستريم",
-   "مسائي",
-   "هليوتروب"
-  ]
+  }
  },
  {
   "id": "silver-motion",
@@ -2203,64 +1475,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1050,
   "inspired": "Chanel Allure Homme Sport",
+  "originalEn": "Chanel Allure Homme Sport",
+  "originalAr": "شانيل ألور هوم سبورت",
+  "displayEn": "SILVER MOTION",
+  "displayAr": "سيلفر موشن",
   "notes": {
    "top": "Orange, Mandarin, Sea Notes, Aldehydes",
    "heart": "Pepper, Neroli, Cedar",
    "base": "Tonka Bean, Vanilla, White Musk, Amber, Vetiver, Elemi"
-  },
-  "tags": [
-   "Aldehydes",
-   "allure homme soprt motion",
-   "Allure Homme Sport",
-   "Amber",
-   "Aquatic",
-   "Aromatic",
-   "Cedarwood",
-   "Chanel",
-   "Citrus",
-   "Daily Wear",
-   "Extrait de Parfum",
-   "Fresh",
-   "Luxury",
-   "Mandarin",
-   "Men",
-   "Neroli",
-   "Orange",
-   "Pepper",
-   "Sea Notes",
-   "Sport",
-   "Spring",
-   "Summer",
-   "Tonka Bean",
-   "Vanilla",
-   "White Musk",
-   "Woody",
-   "أروماتيك",
-   "ألدهيدات",
-   "ألور هوم سبورت",
-   "استخدام يومي",
-   "الور هوم سبورت",
-   "برتقال",
-   "حبوب التونكا",
-   "حمضي",
-   "خشب الأرز",
-   "خشبي",
-   "ربيعي",
-   "رجالي",
-   "رياضي",
-   "شانيل",
-   "صيفي",
-   "عطور فاخرة",
-   "عنبر",
-   "فانيليا",
-   "فلفل",
-   "مائي",
-   "مسك أبيض",
-   "منعش",
-   "نوتات بحرية",
-   "نيرولي",
-   "يوسفي"
-  ]
+  }
  },
  {
   "id": "pure-aura",
@@ -2272,58 +1495,15 @@ const PRODUCTS = [
   "p50": 650,
   "p100": 1150,
   "inspired": "Xerjoff Erba Pura",
+  "originalEn": "Xerjoff Erba Pura",
+  "originalAr": "زيرجوف إيربا بورا",
+  "displayEn": "PURE AURA",
+  "displayAr": "بيور أورا",
   "notes": {
    "top": "Sicilian Orange, Calabrian Bergamot, Sicilian Lemon",
    "heart": "Mediterranean Fruits",
    "base": "White Musk, Amber, Madagascar Vanilla"
-  },
-  "tags": [
-   "Amber",
-   "Bergamot",
-   "Citrus",
-   "Erba Pura",
-   "erba pura pure aura",
-   "Extrait de Parfum",
-   "Fruity",
-   "Lemon",
-   "Luxury",
-   "Madagascar Vanilla",
-   "Men",
-   "Mixed Fruits",
-   "Musky",
-   "Niche",
-   "Sicilian Orange",
-   "Spring",
-   "Summer",
-   "Sweet",
-   "Unisex",
-   "White Musk",
-   "Women",
-   "Xerjoff",
-   "إيربا بورا",
-   "ايربا بورا",
-   "برتقال صقلي",
-   "برغموت",
-   "حريمي",
-   "حلو",
-   "حمضي",
-   "ربيعي",
-   "رجالي",
-   "زيرجوف",
-   "سيرجوف",
-   "صيفي",
-   "عطور فاخرة",
-   "عطور نيش",
-   "عنبر",
-   "عنبري",
-   "فانيليا مدغشقر",
-   "فواكه",
-   "للجنسين",
-   "ليمون",
-   "مزيج الفواكه",
-   "مسك أبيض",
-   "مسكي"
-  ]
+  }
  },
  {
   "id": "after-effect",
@@ -2335,14 +1515,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1200,
   "inspired": "Initio Side Effect",
+  "originalEn": "Initio Side Effect",
+  "originalAr": "إنيشيو سايد إفكت",
+  "displayEn": "AFTER EFFECT",
+  "displayAr": "أفتر إفكت",
   "notes": {
    "top": "Rum, Cinnamon",
    "heart": "Tobacco",
    "base": "Vanilla"
-  },
-  "tags": [
-   "after effect side effect"
-  ]
+  }
  },
  {
   "id": "imperial-oud",
@@ -2354,14 +1535,15 @@ const PRODUCTS = [
   "p50": 590,
   "p100": 975,
   "inspired": "Lancôme Oud Bouquet",
+  "originalEn": "Lancôme Oud Bouquet",
+  "originalAr": "لانكوم عود بوكيه",
+  "displayEn": "IMPERIAL OUD",
+  "displayAr": "إمبريال عود",
   "notes": {
    "top": "Saffron",
    "heart": "Rose, Oud",
    "base": "Vanilla, Praline"
-  },
-  "tags": [
-   "oud bouquet imperial oud"
-  ]
+  }
  },
  {
   "id": "silver-stream",
@@ -2373,51 +1555,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1000,
   "inspired": "Creed Silver Mountain Water",
+  "originalEn": "Creed Silver Mountain Water",
+  "originalAr": "كريد سيلفر ماونتن ووتر",
+  "displayEn": "SILVER STREAM",
+  "displayAr": "سيلفر ستريم",
   "notes": {
    "top": "Bergamot, Blackcurrant, Galbanum, Orange",
    "heart": "Tea, Ozonic Accord",
    "base": "Musk, Sandalwood"
-  },
-  "tags": [
-   "Bergamot",
-   "Blackcurrant",
-   "Citrus",
-   "Creed",
-   "Extrait de Parfum",
-   "Fresh",
-   "Galbanum",
-   "Green",
-   "Green Tea",
-   "Luxury",
-   "Mandarin",
-   "Musk",
-   "Musky",
-   "Niche",
-   "Sandalwood",
-   "Silver Mountain Water",
-   "Silver stream  silver mountain water",
-   "Spring",
-   "Summer",
-   "Unisex",
-   "أخضر",
-   "برغموت",
-   "جالبانوم",
-   "حمضي",
-   "خشب الصندل",
-   "ربيعي",
-   "سيلفر ماونتن ووتر",
-   "شاي أخضر",
-   "صيفي",
-   "عطور فاخرة",
-   "عطور نيش",
-   "كريد",
-   "كشمش أسود",
-   "للجنسين",
-   "مسك",
-   "مسكي",
-   "منعش",
-   "يوسفي"
-  ]
+  }
  },
  {
   "id": "bali",
@@ -2429,14 +1575,15 @@ const PRODUCTS = [
   "p50": 750,
   "p100": 1350,
   "inspired": "Louis Vuitton Imagination",
+  "originalEn": "Louis Vuitton Imagination",
+  "originalAr": "لويس فيتون إيماجينيشن",
+  "displayEn": "BALI",
+  "displayAr": "بالي",
   "notes": {
    "top": "Sicilian Citron, Calabrian Bergamot, Sicilian Orange",
    "heart": "Tunisian Neroli, Nigerian Ginger, Ceylon Cinnamon",
    "base": "Chinese Black Tea, Ambrox, Guaiac Wood, Olibanum"
-  },
-  "tags": [
-   "imagination Bali"
-  ]
+  }
  },
  {
   "id": "elixir-540",
@@ -2448,48 +1595,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 900,
   "inspired": "Baccarat Rouge 540",
+  "originalEn": "Baccarat Rouge 540",
+  "originalAr": "باكارات روج 540",
+  "displayEn": "CRISTAL ROUGE",
+  "displayAr": "كريستال روج",
   "notes": {
    "top": "Jasmine, Saffron",
    "heart": "Ambergris Accord, Dry Woody Notes",
    "base": "Cedarwood, Ethyl Maltol"
-  },
-  "tags": [
-   "Abaq baccarat rouge 540 elixir 540",
-   "Amber",
-   "Ambergris Accord",
-   "Autumn",
-   "Baccarat Rouge 540",
-   "Cedarwood",
-   "Fir Balsam",
-   "Floral",
-   "Jasmine",
-   "Luxury",
-   "Maison Francis Kurkdjian",
-   "MFK",
-   "Niche",
-   "Saffron",
-   "Sweet",
-   "Unisex",
-   "Winter",
-   "Woody",
-   "العنبر الرمادي",
-   "باكارات روج 540",
-   "بكارات روج",
-   "بلسم التنوب",
-   "حلو",
-   "خريفي",
-   "خشب الأرز",
-   "خشبي",
-   "زعفران",
-   "زهري",
-   "شتوي",
-   "عطور فاخرة",
-   "عطور نيش",
-   "عنبري",
-   "فرانسيس كوركدجيان",
-   "للجنسين",
-   "ياسمين"
-  ]
+  }
  },
  {
   "id": "castelo",
@@ -2501,36 +1615,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 900,
   "inspired": "Accento",
+  "originalEn": "Accento",
+  "originalAr": "أتشينتو",
+  "displayEn": "CASTELO",
+  "displayAr": "كاستيلو",
   "notes": {
    "top": "Pineapple, Hyacinth",
    "heart": "Iris, Jasmine, Pink Pepper",
    "base": "Amber, Musk, Vanilla, Patchouli, Vetiver"
-  },
-  "tags": [
-   "Accento",
-   "Amber",
-   "Extrait de Parfum",
-   "Floral",
-   "Fruity",
-   "Hyacinth",
-   "Iris",
-   "Jasmine",
-   "Luxury",
-   "Musk",
-   "Musky",
-   "Niche",
-   "Patchouli",
-   "Pineapple",
-   "Pink Pepper",
-   "Spring",
-   "Summer",
-   "Sweet",
-   "Unisex",
-   "Vanilla",
-   "Vetiver",
-   "Woody",
-   "Xerjoff"
-  ]
+  }
  },
  {
   "id": "dynasty",
@@ -2542,12 +1635,15 @@ const PRODUCTS = [
   "p50": 725,
   "p100": 1300,
   "inspired": "Imperial Valley",
+  "originalEn": "Imperial Valley",
+  "originalAr": "إمبريال فالي",
+  "displayEn": "WINTER STORM",
+  "displayAr": "وينتر ستورم",
   "notes": {
    "top": "Sicilian Bergamot, Pink Pepper, Davana",
    "heart": "Agarwood (Oud), White Amber, Rosemary",
    "base": "Leather, Musk, Haitian Vetiver"
-  },
-  "tags": []
+  }
  },
  {
   "id": "royal-opera",
@@ -2559,12 +1655,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 900,
   "inspired": "Angels' Share Paradis",
+  "originalEn": "Angels' Share Paradis",
+  "originalAr": "أنجلز شير باراديس",
+  "displayEn": "ROYAL OPERA",
+  "displayAr": "رويال أوبرا",
   "notes": {
    "top": "Raspberry, Cognac",
    "heart": "Bulgarian Rose, Cinnamon",
    "base": "Tonka Bean, Oak, Praline, Sandalwood"
-  },
-  "tags": []
+  }
  },
  {
   "id": "grand-elixir",
@@ -2576,12 +1675,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 900,
   "inspired": "Angels' Share",
+  "originalEn": "Angels' Share",
+  "originalAr": "أنجلز شير",
+  "displayEn": "GRAND ELIXIR",
+  "displayAr": "جراند إليكسير",
   "notes": {
    "top": "Cognac",
    "heart": "Oak, Cinnamon",
    "base": "Tonka Bean, Sandalwood, Vanilla, Praline"
-  },
-  "tags": []
+  }
  },
  {
   "id": "elevation",
@@ -2593,12 +1695,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1000,
   "inspired": "Blue Talisman",
+  "originalEn": "Blue Talisman",
+  "originalAr": "بلو تاليسمان",
+  "displayEn": "ELEVATION",
+  "displayAr": "إليفيشن",
   "notes": {
    "top": "Pear, Bergamot, Ginger, Mandarin",
    "heart": "Orange Blossom, Georgywood",
    "base": "Ambrofix, Akigalawood, Musk"
-  },
-  "tags": []
+  }
  },
  {
   "id": "black-legacy",
@@ -2610,12 +1715,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1150,
   "inspired": "Black Afgano",
+  "originalEn": "Black Afgano",
+  "originalAr": "بلاك أفغانو",
+  "displayEn": "BLACK  LEGACY",
+  "displayAr": "بلاك ليجاسي",
   "notes": {
    "top": "Cannabis Accord, Green Notes",
    "heart": "Resins, Woody Notes, Tobacco, Coffee",
    "base": "Agarwood (Oud), Incense"
-  },
-  "tags": []
+  }
  },
  {
   "id": "vitality",
@@ -2627,12 +1735,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1000,
   "inspired": "Pacific Chill",
+  "originalEn": "Pacific Chill",
+  "originalAr": "باسيفيك تشيل",
+  "displayEn": "VITALITY",
+  "displayAr": "فايتاليتي",
   "notes": {
    "top": "Blackcurrant, Citron, Lemon, Orange, Mint, Coriander",
    "heart": "Apricot, Basil, May Rose, Carrot Seeds",
    "base": "Ambrette, Fig, Dat"
-  },
-  "tags": []
+  }
  },
  {
   "id": "abaq-99",
@@ -2644,12 +1755,15 @@ const PRODUCTS = [
   "p50": 600,
   "p100": 1100,
   "inspired": "Kalemat",
+  "originalEn": "Kalemat",
+  "originalAr": "كلمات",
+  "displayEn": "ABAQ 7",
+  "displayAr": "عبق 7",
   "notes": {
    "top": "Saffron",
    "heart": "Cinnamon",
    "base": "Vanilla, Sandalwood"
-  },
-  "tags": []
+  }
  },
  {
   "id": "dragon",
@@ -2661,14 +1775,15 @@ const PRODUCTS = [
   "p50": 550,
   "p100": 1050,
   "inspired": "Khamrah Dukhan",
+  "originalEn": "Khamrah Dukhan",
+  "originalAr": "خمرة دخان",
+  "displayEn": "DRAGON",
+  "displayAr": "دراجون",
   "notes": {
    "top": "Mandarin, Pimento, Smoked Spices",
    "heart": "Incense, Labdanum, Orange Blossom, Patchouli",
    "base": "Tobacco, Amber, Tonka Bean, Benzoin, Praline"
-  },
-  "tags": [
-   "ABAQ khamrah perfume unisex"
-  ]
+  }
  },
  {
   "id": "noir-cafe",
@@ -2680,12 +1795,15 @@ const PRODUCTS = [
   "p50": 550,
   "p100": 1050,
   "inspired": "Khamrah Qahwa",
+  "originalEn": "Khamrah Qahwa",
+  "originalAr": "خمرة قهوة",
+  "displayEn": "NOIR CAFE",
+  "displayAr": "نوار كافيه",
   "notes": {
    "top": "Ginger, Cinnamon, Cardamom",
    "heart": "Praline, Candied Fruits, White Flowers",
    "base": "Coffee Arabica, Tonka"
-  },
-  "tags": []
+  }
  },
  {
   "id": "hearth",
@@ -2697,14 +1815,15 @@ const PRODUCTS = [
   "p50": 550,
   "p100": 900,
   "inspired": "Khamrah",
+  "originalEn": "Khamrah",
+  "originalAr": "خمرة",
+  "displayEn": "HEARTH",
+  "displayAr": "هارث",
   "notes": {
    "top": "Bergamot, Cinnamon, Nutmeg",
    "heart": "Dates Accord, Lily of the Valley, Praline, Tuberose",
    "base": "Roasted Tonka, Benzoin, Myrrh, Akigalawood, Vanilla, Amber Wood"
-  },
-  "tags": [
-   "ABAQ khamrah perfume unisex"
-  ]
+  }
  }
 ];
 
@@ -2744,13 +1863,27 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.hidden = true, 2600);
 }
 
+
+/* Search normalization: case/diacritics-insensitive, Arabic hamza/taa-marbuta/
+   alef-maqsura unified, Arabic-Indic digits converted to Western digits. */
+function normalizeSearch(value) {
+  return String(value ?? "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[\u064b-\u0655\u0640]/g, "")
+    .replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+    .replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/او/g, "ا")
+    .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .toLowerCase().trim();
+}
+
 /* ---------- product card ---------- */
 function cardHTML(p) {
   const fromPrice = Math.min(p.p50, p.p100);
   const fromSize = p.p50 <= p.p100 ? 50 : 100;
   return `<article class="card" data-id="${p.id}">
-    <div class="card-media" data-action="details" role="button" aria-label="Details of ${esc(p.name)}">
+    <div class="card-media" data-action="details" role="button" tabindex="0" aria-label="Quick view ${esc(p.name)}">
       <img src="${imgUrl(p)}" alt="${esc(p.name)} perfume" loading="lazy">
+      <button type="button" class="quick-view-btn" data-action="details" aria-label="Quick view ${esc(p.name)}">Quick View</button>
     </div>
     <div class="card-body">
       <h3 class="card-name" data-action="details">${esc(p.name)}</h3>
@@ -2771,11 +1904,12 @@ function visibleProducts() {
   if (activeFilter === "best") list = list.filter(p => p.best);
   else if (["men", "women", "unisex"].includes(activeFilter)) list = list.filter(p => p.cat === activeFilter);
   if (searchQuery) {
-    const q = searchQuery.trim().toLowerCase();
-    list = list.filter(p =>
-      p.name.toLowerCase().includes(q) ||
-      (p.inspired || "").toLowerCase().includes(q) ||
-      (p.tags || []).some(t => t.toLowerCase().includes(q)));
+    const tokens = normalizeSearch(searchQuery).split(/\s+/).filter(Boolean);
+    list = list.filter(p => {
+      const haystack = normalizeSearch(
+        [p.originalEn, p.originalAr, p.displayEn, p.displayAr].join(" "));
+      return tokens.every(t => haystack.includes(t));
+    });
   }
   if (sortMode === "price-asc") list.sort((a, b) => a.p50 - b.p50);
   else if (sortMode === "price-desc") list.sort((a, b) => b.p50 - a.p50);
@@ -2920,7 +2054,9 @@ function openProduct(id) {
       ${p.inspired ? `<p class="pm-inspired">Inspired by <strong>${esc(p.inspired)}</strong></p>` : ""}
       ${(n.top || n.heart || n.base) ? `<div class="notes">
         ${noteRow("Top Notes", n.top)}${noteRow("Heart Notes", n.heart)}${noteRow("Base Notes", n.base)}
-      </div>` : ""}
+      </div>` : (p.notesList ? `<div class="notes">
+        ${p.notesList.map(([label, val]) => noteRow(label, val)).join("")}
+      </div>` : "")}
       <div class="size-toggle" id="modalSizes">
         <button data-msize="50" class="${modalSize === 50 ? "active" : ""}">50ml — ${fmt(p.p50)}</button>
         <button data-msize="100" class="${modalSize === 100 ? "active" : ""}">100ml — ${fmt(p.p100)}</button>
@@ -3051,6 +2187,9 @@ document.addEventListener("click", e => {
 $$(".modal").forEach(m => m.addEventListener("click", e => { if (e.target === m) m.hidden = true; }));
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") { $("#productModal").hidden = true; $("#checkoutModal").hidden = true; closeCart(); }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".card-media[data-action='details']")) {
+    e.preventDefault(); openProduct(e.target.closest(".card").dataset.id);
+  }
 });
 
 $$('input[name="offer"]').forEach(r => r.addEventListener("change", () => { selectedOffer = r.value; renderCart(); }));
