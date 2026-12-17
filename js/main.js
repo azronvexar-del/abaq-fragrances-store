@@ -11,10 +11,130 @@ const CONFIG = {
   originalStore: "https://abaqfragrances.myshopify.com"
 };
 
-/* Product data (90 products) — name, category, best-seller flag,
+/* Product data (96 products) — name, category, best-seller flag,
    CDN image filename, 50/100ml prices, inspired-by, 4 search fields
    (originalEn/originalAr/displayEn/displayAr) & notes */
 const PRODUCTS = [
+ {
+  "id": "summer-escape",
+  "name": "SUMMER ESCAPE",
+  "cat": "unisex",
+  "best": false,
+  "bestOrder": 999,
+  "img": "assets/images/products/summer-escape.jpg",
+  "p50": 700,
+  "p100": 1200,
+  "inspired": "Afternoon Swim",
+  "originalEn": "Afternoon Swim",
+  "originalAr": "أفترنون سويم",
+  "displayEn": "SUMMER ESCAPE",
+  "displayAr": "سامر إسكيب",
+  "notes": {
+   "top": "Sicilian Orange, Bergamot, Mandarin",
+   "heart": "Ginger, Citrus Accords",
+   "base": "Subtle Amber Accord"
+  }
+ },
+ {
+  "id": "deep-blue",
+  "name": "DEEP BLUE",
+  "cat": "men",
+  "best": false,
+  "bestOrder": 999,
+  "img": "assets/images/products/deep-blue.jpg",
+  "p50": 525,
+  "p100": 900,
+  "inspired": "Voyage",
+  "originalEn": "Voyage",
+  "originalAr": "فوياج",
+  "displayEn": "DEEP BLUE",
+  "displayAr": "ديب بلو",
+  "notes": {
+   "top": "Green Apple, Green Leaves",
+   "heart": "Lotus, Mimosa",
+   "base": "Musk, Cedarwood, Oakmoss, Amber"
+  }
+ },
+ {
+  "id": "silver-icon",
+  "name": "SILVER ICON",
+  "cat": "men",
+  "best": false,
+  "bestOrder": 999,
+  "img": "assets/images/products/silver-icon.jpg",
+  "p50": 595,
+  "p100": 900,
+  "inspired": "Platinum Égoïste",
+  "originalEn": "Platinum Égoïste",
+  "originalAr": "بلاتينوم إيجويست",
+  "displayEn": "SILVER ICON",
+  "displayAr": "سيلفر أيقون",
+  "notes": {
+   "top": "Lavender, Rosemary, Neroli, Petitgrain",
+   "heart": "Geranium, Clary Sage, Galbanum, Jasmine",
+   "base": "Oakmoss, Vetiver, Cedarwood, Sandalwood, Amber"
+  }
+ },
+ {
+  "id": "marble",
+  "name": "MARBLE",
+  "cat": "men",
+  "best": false,
+  "bestOrder": 999,
+  "img": "assets/images/products/marble.jpg",
+  "p50": 500,
+  "p100": 800,
+  "inspired": "Sculpture",
+  "originalEn": "Sculpture",
+  "originalAr": "سكلبتشر",
+  "displayEn": "MARBLE",
+  "displayAr": "ماربل",
+  "notes": {
+   "top": "Orange Blossom, Lemon, Bergamot, Mandarin",
+   "heart": "Jasmine, Lily of the Valley, Geranium, Rose",
+   "base": "Tonka Bean, Benzoin, Amber, Cedarwood"
+  }
+ },
+ {
+  "id": "majestic-50",
+  "name": "MAJESTIC 50",
+  "cat": "men",
+  "best": false,
+  "bestOrder": 999,
+  "img": "assets/images/products/majestic-50.jpg",
+  "p50": 600,
+  "p100": 1000,
+  "inspired": "Purpose 50",
+  "originalEn": "Purpose 50",
+  "originalAr": "بوربوز 50",
+  "displayEn": "MAJESTIC 50",
+  "displayAr": "ماجستك 50",
+  "notes": {
+   "top": "Bergamot, Pink Pepper, Frankincense, Pimento",
+   "heart": "Rose, Sand Vetiver, Sandalwood, Papyrus",
+   "base": "Saffron, Suede, Mystikal, Akigalawood, Vanilla"
+  }
+ },
+ {
+  "id": "9",
+  "name": "9",
+  "cat": "unisex",
+  "best": false,
+  "bestOrder": 999,
+  "img": "assets/images/products/9.jpg",
+  "p50": 600,
+  "p100": 950,
+  "inspired": "Vanilla Sexy",
+  "originalEn": "Vanilla Sexy",
+  "originalAr": "فانيليا سيكسي",
+  "displayEn": "9",
+  "displayAr": "9",
+  "notes": {
+   "top": "Bitter Almond",
+   "heart": "Indian Vanilla, Floral Notes",
+   "base": "Vanilla Absolute, Tonka Bean, Sandalwood, Ultravanil"
+  }
+ },
  {
   "id": "valora",
   "name": "VALORA",
@@ -1850,7 +1970,7 @@ function save() {
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const byId = id => PRODUCTS.find(p => p.id === id);
-const imgUrl = (p, w = 700) => CONFIG.cdnBase + p.img + "?width=" + w;
+const imgUrl = (p, w = 700) => p.img.startsWith("assets/") ? p.img : CONFIG.cdnBase + p.img + "?width=" + w;
 const priceOf = (p, size) => size === 100 ? p.p100 : p.p50;
 const fmt = n => n.toLocaleString("en-US") + " " + CONFIG.currency;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -2208,7 +2328,7 @@ $$("#filterChips .chip").forEach(c => c.onclick = () => setFilter(c.dataset.filt
 $$(".collection-card").forEach(c => c.onclick = () => setFilter(c.dataset.collection, true));
 $("#searchInput").addEventListener("input", e => { searchQuery = e.target.value; shopVisible = PAGE_SIZE; renderShop(); });
 $("#sortSelect").addEventListener("change", e => { sortMode = e.target.value; shopVisible = PAGE_SIZE; renderShop(); });
-$("#showMoreShop").onclick = () => { shopVisible += PAGE_SIZE; renderShop(); };
+$("#showMoreShop").onclick = () => { shopVisible = Infinity; renderShop(); };
 const bestTrack = $("#bestGrid");
 $("#bestPrev").onclick = () => bestTrack.scrollBy({ left: -bestTrack.clientWidth * 0.85, behavior: "smooth" });
 $("#bestNext").onclick = () => bestTrack.scrollBy({ left: bestTrack.clientWidth * 0.85, behavior: "smooth" });

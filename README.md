@@ -1,7 +1,7 @@
 # ABAQ Fragrances — Online Store
 
 Minimal English (LTR) luxury store for **ABAQ Fragrances**, built from the original
-Shopify store data (https://abaqfragrances.myshopify.com): **90 products** with real
+Shopify store data (https://abaqfragrances.myshopify.com): **96 products** (including 6 newest at the top of Shop All: SUMMER ESCAPE, DEEP BLUE, SILVER ICON, MARBLE, MAJESTIC 50, 9 — local images in `assets/images/products/`) with real
 50ml/100ml prices and real product images from the CDN, 37 of them Best Sellers.
 
 ## Structure (handover)
